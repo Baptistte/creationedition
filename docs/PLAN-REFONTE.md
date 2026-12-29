@@ -20,10 +20,12 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-- Encre `#17131a`, papier blanc, gris textile `#f3f1f5`, un seul accent : le magenta du logo.
-- Titres en Sofia Sans Extra Condensed (écho du logo), texte en Sofia Sans, polices hébergées sur le site.
-- Signature : un mot en « fil satin » (`<span class="satin">`), une seule fois par page, dans le H1.
-- Les photos réelles portent la page. Pas d'emoji, de dégradé décoratif, de carte arrondie avec ombre, d'icône générique ni de petit surtitre.
+Identité d'origine du site, à conserver :
+- Poppins pour les titres, Inter pour le texte, hébergées sur le site.
+- Magenta `#d9006c`, dégradé vers le violet `#6366f1`, fonds pastel, cartes blanches arrondies avec ombre, pied de page ardoise.
+- Le logo de l'entreprise dans l'en-tête, le pied de page et l'onglet du navigateur.
+- Deux services, dans cet ordre : graphisme, puis broderie. Le web fait partie du graphisme, le yachting de la broderie.
+- Mot en dégradé : `<span class="satin">`, une fois par H1. Mot en magenta : `<span class="accent">`.
 
 ## Format des fichiers
 Chaque page commence par un en-tête JSON en commentaire. Champs des pages :
