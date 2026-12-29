@@ -194,7 +194,17 @@
    900,
    1200
   ],
-  "from": "/assets/images/realisations/sitelextripalium.jpg"
+  "from": "/assets/images/realisations/sitelextripalium.jpg",
+  "links": [
+   [
+    "Voir le site",
+    "https://lextripalium.fr"
+   ],
+   [
+    "Lire l’étude de cas",
+    "/blog/articles/creation-site-vitrine-association-lex-tripalium.html"
+   ]
+  ]
  },
  "site-rucher-ecole-du-var": {
   "alt": "Page d’accueil orangée du site du Rucher École du Var",
@@ -209,6 +219,19 @@
    1600
   ],
   "from": "/assets/images/realisations/sitewebabeille.png"
+ },
+ "veste-capitainerie-port-frejus": {
+  "alt": "Dos d’une veste polaire anthracite brodée « Capitainerie Port Fréjus » en fil écru",
+  "cat": "broderie",
+  "client": "Capitainerie de Port-Fréjus",
+  "technique": "Broderie sur veste",
+  "w": 1280,
+  "h": 1600,
+  "sizes": [
+   640,
+   1280
+  ],
+  "from": "photocapi.webp"
  },
  "sac-brode-seaview-progress": {
   "alt": "Sac de voyage noir brodé du logo Seaview Progress en blanc, rouge et bleu",

@@ -41,11 +41,9 @@ function photo(slug, { alt, sizes = '(min-width: 900px) 50vw, 100vw', eager, cls
 const figure = (slug, o = {}) => {
   const p = photos[slug];
   const img = photo(slug, o);
-  const [l, h, cls] = (o.bento || '').split(','); // bento="colonnes,lignes,classe"
-  const style = l ? ` style="--l:${l};--h:${h}"` : '';
-  if (cls) o = { ...o, cls };
   const cap = o.caption ?? p.client ? `<b>${esc(p.client)}</b> ${esc(p.technique)}` : `<b>${esc(p.technique)}</b>`;
-  return `<figure class="photo${o.cls ? ' ' + o.cls : ''}" data-kind="${p.cat}"${o.filter ? ` data-cat="${p.cat}"` : ''}${style}>${img}<figcaption>${cap}</figcaption></figure>`;
+  const links = p.links && o.filter ? `<span class="liens">${p.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</span>` : '';
+  return `<figure class="photo${o.cls ? ' ' + o.cls : ''}" data-kind="${p.cat}"${o.filter ? ` data-cat="${p.cat}"` : ''}>${img}<figcaption>${cap}${links}</figcaption></figure>`;
 };
 const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
 
@@ -65,7 +63,7 @@ function expand(html, file) {
   return html
     .replace(/<x-photo\s+([^>]*?)\/?>(?:<\/x-photo>)?/g, (_, s) => {
       const a = attrs(s);
-      const o = { alt: a.alt, sizes: a.sizes, eager: a.eager, cls: a.class, caption: a.caption, bento: a.bento };
+      const o = { alt: a.alt, sizes: a.sizes, eager: a.eager, cls: a.class, caption: a.caption };
       return a.plain ? photo(a.slug, o) : figure(a.slug, o);
     })
     .replace(/<x-gallery\s*([^>]*?)\/?>(?:<\/x-gallery>)?/g, (_, s) => {

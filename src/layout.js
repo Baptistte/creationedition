@@ -51,7 +51,9 @@ export function layout({ p, body, crumbs, toc, related, isArticle, site, assets,
   const menu = `<li class="has-sub"><details><summary>Services</summary><div class="mega">${SERVICES.map(([n, u, subs]) => `<div><a class="mega-title" href="${u}"${here(u)}>${esc(n)}</a><ul>${subs.map(([a, b]) => `<li><a href="${b}"${here(b)}>${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}</div></details></li>`
     + LINKS.map(([n, u]) => `<li><a href="${u}"${here(u)}>${n}</a></li>`).join('');
   const crumbHtml = crumbs.length > 1 ? `<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>${crumbs.map(([u, n], i) => `<li>${i < crumbs.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>` : '';
-  const cta = p.cta === false ? '' : `<section class="cta"><div class="wrap"><h2>${esc(p.ctaTitle || (en ? 'Tell us about your project' : 'Demander un devis'))}</h2><p>${esc(p.ctaText || (en ? 'Send us your logo, the garments you have in mind and the quantity. We reply with a free quote.' : 'Envoyez-nous votre logo ou votre idée, le support et la quantité. Le devis est gratuit.'))}</p><p class="actions"><a class="btn" href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a><a class="btn btn--line" href="tel:${site.phoneIntl}">${site.phone}</a></p></div></section>`;
+  const home = p.path === '/';
+  const ctaPhoto = p.path.includes('/creation-graphique') ? 'cartes-de-visite-clients' : p.path.includes('/yachting') ? 'casquette-sac-port-grimaud' : 'casquette-brodee-ancre';
+  const cta = p.cta === false ? '' : `<section class="cta"><div class="wrap"><div class="damier"><div><h2>${esc(p.ctaTitle || (en ? 'Tell us about your project' : 'Demander un devis'))}</h2><p>${esc(p.ctaText || (en ? 'Send us your logo, the garments you have in mind and the quantity. We reply with a free quote.' : 'Envoyez-nous votre logo ou votre idée, le support et la quantité. Le devis est gratuit.'))}</p><p class="actions"><a class="btn" href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a>${home ? '<a class="btn btn--line" href="/realisations/">Voir les réalisations</a>' : `<a class="btn btn--line" href="tel:${site.phoneIntl}">${site.phone}</a>`}</p>${home ? `<p>Ou appelez le <a class="tel" href="tel:${site.phoneIntl}">${site.phone}</a>. Le devis est gratuit.</p>` : ''}</div>${photo(ctaPhoto, { sizes: '(min-width: 800px) 50vw, 100vw' })}</div></div></section>`;
   const main = isArticle ? `<article class="article"${p.lang ? ` lang="${p.lang}"` : ''}>
 <header class="article-head wrap"><p class="cat">${esc(p.category)}</p><h1>${esc(p.h1)}</h1>${p.lead ? `<p class="lead">${p.lead}</p>` : ''}
 <p class="byline">${en ? 'By' : 'Par'} <a href="/a-propos/">Émilie</a>${en ? '' : ', graphiste et brodeuse à Fréjus'}${p.published ? ` <span>${en ? '' : 'Publié le '}<time datetime="${p.published}">${frDate(p.published, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''}${p.updated && p.updated !== p.published ? ` <span>${en ? 'Updated' : 'Mis à jour le'} <time datetime="${p.updated}">${frDate(p.updated, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''} <span>${p.minutes} min</span></p></header>
@@ -79,8 +81,7 @@ ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDI
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
 <script type="application/ld+json">${schema({ p, crumbs, isArticle, site })}</script>
 </head>

@@ -20,12 +20,13 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Demande de Baptiste : fond clair, design brut, grille bento façon Apple.
-- Page blanche, gris `#f2f2f2` pour quelques tuiles, noir `#111` pour les contours (2 px) et les titres, magenta du logo `#d9006c` comme seul accent. Pas de fond sombre.
-- Poppins 700 serré pour les titres, Inter pour le texte.
-- `.bento` : grille de 12 colonnes ; `--l` = largeur, `--h` = hauteur. `.tuile` pour le texte, `<x-photo bento="colonnes,lignes,demi">` pour une photo avec son étiquette.
-- Accueil : la veste brodée pour la capitainerie de Port-Fréjus tient la grande tuile de droite.
-- Interdits : dégradés, halos, ombres, icônes décoratives.
+Direction « Deux portes », choisie par Baptiste.
+- Accueil : le titre, puis deux grandes photos côte à côte, Graphisme (cartes de visite) et Broderie (veste de la capitainerie de Port-Fréjus).
+- Fond blanc, blocs beige clair `#f3f0ee`, magenta du logo `#d9006c` pour l'action, les étapes et le bloc devis. Pas de fond sombre.
+- Libre Franklin partout. Angles de 6 px.
+- `.damier` : une photo et un texte collés ; le côté de la photo change d'un bloc au suivant. Écarts courts (12 px entre blocs liés, 48 à 72 px entre sections).
+- Le bloc devis se place en bas de page, jamais en ouverture de l'accueil.
+- Interdits : dégradés, halos, icônes décoratives.
 
 ## Style des textes
 - Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).
