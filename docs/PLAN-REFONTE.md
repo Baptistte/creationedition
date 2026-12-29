@@ -20,14 +20,12 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Modèle : Figma (page noir et blanc interrompue par de grands aplats de couleur, titres très grands), adapté à la marque.
-- La marque : le logo, le magenta `#d9006c`, Poppins 600 pour les titres, Inter pour le texte. Sur fond noir, `logo-creation-edition-clair.png`.
-- Accueil : photo du port en plein écran (`public/img/accueil-port-{900,1600,2400}.webp`), titre posé en bas.
-- Une couleur par service : rose `#ffd3e4` pour le graphisme, bleu clair `#cfe5f1` pour la broderie et le yachting, sable `#f4eadb` ailleurs. Réglé dans `src/layout.js` (`theme`).
-- `.bloc` : grand aplat d'un service. `.film` : pellicule de photos à faire défiler. `.section--ink` : panneau noir.
-- Point de couture magenta (`<span class="fil">`), une fois par H1.
-- Interdits : dégradés de couleurs, halos, ombres sur les cartes, icônes décoratives.
-- Deux services, dans cet ordre : graphisme, puis broderie.
+Point de départ : la veste brodée pour la capitainerie de Port-Fréjus (`veste-capitainerie-port-frejus-*.webp`), photo d'ouverture de l'accueil.
+- Anthracite de la polaire `#262325` (en-tête, ouvertures de page, appel au devis, pied de page), fil écru `#efe4d2`, magenta du logo `#d9006c` pour les actions.
+- La couture en zigzag (`.couture`, `couture.svg`) reprend celle de la veste. Elle ferme les ouvertures de page et relie les étapes.
+- Poppins 500 pour les titres, Inter pour le texte. Angles presque droits.
+- `.mur` : mur de réalisations bord à bord, un par service (graphisme, puis broderie).
+- Interdits : dégradés, halos, ombres sur les cartes, icônes décoratives, aplats pastel.
 
 ## Style des textes
 - Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).

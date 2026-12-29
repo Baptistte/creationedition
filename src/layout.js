@@ -13,8 +13,7 @@ const SERVICES = [
   ]],
 ];
 const LINKS = [['Réalisations', '/realisations/'], ['Blog', '/blog/'], ['À propos', '/a-propos/'], ['Contact', '/contact/']];
-const BRAND_CLAIR = '<img src="/img/logo-creation-edition-clair.png" width="640" height="257" alt="" loading="lazy">';
-const BRAND = '<img src="/img/logo-creation-edition.png" width="480" height="194" alt="">';
+const BRAND = '<img src="/img/logo-creation-edition-clair.png" width="640" height="257" alt="">';
 
 function schema({ p, crumbs, isArticle, site }) {
   const org = `${site.url}/#organization`;
@@ -49,8 +48,6 @@ export function layout({ p, body, crumbs, toc, related, isArticle, site, assets,
   const url = site.url + p.path;
   const here = (u) => (p.path === u ? ' aria-current="page"' : '');
   const en = p.lang === 'en';
-  // Une couleur par service
-  const theme = p.path.includes('/creation-graphique') ? ' class="t-graph"' : /broderie-marquage|\/yachting/.test(p.path) ? ' class="t-brod"' : '';
   const menu = `<li class="has-sub"><details><summary>Services</summary><div class="mega">${SERVICES.map(([n, u, subs]) => `<div><a class="mega-title" href="${u}"${here(u)}>${esc(n)}</a><ul>${subs.map(([a, b]) => `<li><a href="${b}"${here(b)}>${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}</div></details></li>`
     + LINKS.map(([n, u]) => `<li><a href="${u}"${here(u)}>${n}</a></li>`).join('');
   const crumbHtml = crumbs.length > 1 ? `<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>${crumbs.map(([u, n], i) => `<li>${i < crumbs.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>` : '';
@@ -78,16 +75,16 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image">
 ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDIRZfQXVvPqWHv_9J63bXhCrELwdkk7k">' : ''}
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#262325">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
 <script type="application/ld+json">${schema({ p, crumbs, isArticle, site })}</script>
 </head>
-<body${theme}>
+<body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="${esc(site.name)}, accueil">${BRAND}</a>
@@ -99,8 +96,8 @@ ${crumbHtml}
 ${main}
 ${cta}
 </main>
-<footer class="foot"><div class="wrap">
-<div><a class="brand" href="/" aria-label="${esc(site.name)}, accueil">${BRAND_CLAIR}</a><address>${esc(site.street)}<br>${site.zip} ${site.city}<br><a href="tel:${site.phoneIntl}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></address><p>Du lundi au vendredi, 9 h à 17 h.<br>Atelier ouvert sur rendez-vous.</p></div>
+<footer class="foot"><div class="couture"></div><div class="wrap">
+<div><a class="brand" href="/" aria-label="${esc(site.name)}, accueil">${BRAND}</a><address>${esc(site.street)}<br>${site.zip} ${site.city}<br><a href="tel:${site.phoneIntl}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></address><p>Du lundi au vendredi, 9 h à 17 h.<br>Atelier ouvert sur rendez-vous.</p></div>
 ${SERVICES.map(([n, u, subs]) => `<div><p class="foot-title"><a href="${u}">${esc(n)}</a></p><ul>${subs.map(([a, b]) => `<li><a href="${b}">${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}
 <div><p class="foot-title">L’atelier</p><ul>${LINKS.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}<li><a href="${site.sameAs[2]}" rel="noopener">Instagram</a></li><li><a href="${site.sameAs[1]}" rel="noopener">Facebook</a></li><li><a href="${site.sameAs[3]}" rel="noopener">LinkedIn</a></li><li><a href="${site.sameAs[0]}" rel="noopener">Avis Google</a></li></ul></div>
 <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)} <a href="/mentions-legales/">Mentions légales</a> <a href="/politique-de-confidentialite/">Confidentialité</a> <a href="/cgv/">CGV</a></p>
