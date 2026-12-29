@@ -52,8 +52,8 @@ export function layout({ p, body, crumbs, toc, related, isArticle, site, assets,
   const cta = p.cta === false ? '' : `<section class="cta"><div class="wrap"><h2>${esc(p.ctaTitle || (en ? 'Tell us about your project' : 'Parlons de votre projet'))}</h2><p>${esc(p.ctaText || (en ? 'Send us your logo, the garments you have in mind and the quantity. We reply with a free quote.' : 'Envoyez-nous votre logo ou votre idée, le support et la quantité. Le devis est gratuit.'))}</p><p class="actions"><a class="btn btn--light" href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a><a class="btn btn--line" href="tel:${site.phoneIntl}">${site.phone}</a></p></div></section>`;
   const main = isArticle ? `<article class="article"${p.lang ? ` lang="${p.lang}"` : ''}>
 <header class="article-head wrap"><p class="cat">${esc(p.category)}</p><h1>${esc(p.h1)}</h1>${p.lead ? `<p class="lead">${p.lead}</p>` : ''}
-<p class="byline">${en ? 'By' : 'Par'} <a href="/a-propos/">Émilie</a>${en ? '' : ', graphiste et brodeuse à Fréjus'}${p.published ? ` <span>${en ? '' : 'Publié le '}<time datetime="${p.published}">${frDate(p.published)}</time></span>` : ''}${p.updated && p.updated !== p.published ? ` <span>${en ? 'Updated' : 'Mis à jour le'} <time datetime="${p.updated}">${frDate(p.updated)}</time></span>` : ''} <span>${p.minutes} min</span></p></header>
-${p.photo ? `<div class="wrap article-photo">${photo(p.photo, { eager: true, sizes: '(min-width: 1200px) 1120px, 100vw' })}</div>` : ''}
+<p class="byline">${en ? 'By' : 'Par'} <a href="/a-propos/">Émilie</a>${en ? '' : ', graphiste et brodeuse à Fréjus'}${p.published ? ` <span>${en ? '' : 'Publié le '}<time datetime="${p.published}">${frDate(p.published, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''}${p.updated && p.updated !== p.published ? ` <span>${en ? 'Updated' : 'Mis à jour le'} <time datetime="${p.updated}">${frDate(p.updated, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''} <span>${p.minutes} min</span></p></header>
+${p.photo ? `<div class="wrap article-photo${photos[p.photo].w < 1000 ? ' article-photo--small' : ''}">${photo(p.photo, { eager: true, sizes: '(min-width: 1200px) 1120px, 100vw' })}</div>` : ''}
 <div class="wrap article-grid">${toc.length > 3 ? `<nav class="toc" aria-label="${en ? 'Contents' : 'Sommaire'}"><p>${en ? 'Contents' : 'Sommaire'}</p><ol>${toc.map(([i, t]) => `<li><a href="#${i}">${t}</a></li>`).join('')}</ol></nav>` : ''}<div class="prose">${body}</div></div>
 ${related ? `<section class="wrap related"><h2>${en ? 'Read next' : 'À lire ensuite'}</h2><ul class="articles">${related}</ul></section>` : ''}</article>` : body;
   return `<!DOCTYPE html>
@@ -97,7 +97,7 @@ ${SERVICES.map(([n, u, subs]) => `<div><p class="foot-title"><a href="${u}">${es
 <div><p class="foot-title">L’atelier</p><ul>${LINKS.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}<li><a href="/contact/">Contact</a></li><li><a href="${site.sameAs[2]}" rel="noopener">Instagram</a></li><li><a href="${site.sameAs[1]}" rel="noopener">Facebook</a></li><li><a href="${site.sameAs[3]}" rel="noopener">LinkedIn</a></li><li><a href="${site.sameAs[0]}" rel="noopener">Avis Google</a></li></ul></div>
 <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)} <a href="/mentions-legales/">Mentions légales</a> <a href="/politique-de-confidentialite/">Confidentialité</a> <a href="/cgv/">CGV</a></p>
 </div></footer>
-<div class="callbar"><a href="tel:${site.phoneIntl}">Appeler</a><a href="/contact/">Demander un devis</a></div>
+<div class="callbar"><a href="tel:${site.phoneIntl}">${en ? 'Call' : 'Appeler'}</a><a href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a></div>
 <script src="${assets.js}" defer></script>
 </body>
 </html>
