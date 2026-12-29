@@ -13,7 +13,7 @@ const SERVICES = [
   ]],
 ];
 const LINKS = [['Réalisations', '/realisations/'], ['Blog', '/blog/'], ['À propos', '/a-propos/'], ['Contact', '/contact/']];
-const BRAND = '<img src="/img/logo-creation-edition-clair.png" width="640" height="257" alt="">';
+const BRAND = '<img src="/img/logo-creation-edition.png" width="480" height="194" alt="">';
 
 function schema({ p, crumbs, isArticle, site }) {
   const org = `${site.url}/#organization`;
@@ -75,11 +75,11 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image">
 ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDIRZfQXVvPqWHv_9J63bXhCrELwdkk7k">' : ''}
-<meta name="theme-color" content="#262325">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
 <script type="application/ld+json">${schema({ p, crumbs, isArticle, site })}</script>
@@ -96,7 +96,7 @@ ${crumbHtml}
 ${main}
 ${cta}
 </main>
-<footer class="foot"><div class="couture"></div><div class="wrap">
+<footer class="foot"><div class="wrap">
 <div><a class="brand" href="/" aria-label="${esc(site.name)}, accueil">${BRAND}</a><address>${esc(site.street)}<br>${site.zip} ${site.city}<br><a href="tel:${site.phoneIntl}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></address><p>Du lundi au vendredi, 9 h à 17 h.<br>Atelier ouvert sur rendez-vous.</p></div>
 ${SERVICES.map(([n, u, subs]) => `<div><p class="foot-title"><a href="${u}">${esc(n)}</a></p><ul>${subs.map(([a, b]) => `<li><a href="${b}">${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}
 <div><p class="foot-title">L’atelier</p><ul>${LINKS.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}<li><a href="${site.sameAs[2]}" rel="noopener">Instagram</a></li><li><a href="${site.sameAs[1]}" rel="noopener">Facebook</a></li><li><a href="${site.sameAs[3]}" rel="noopener">LinkedIn</a></li><li><a href="${site.sameAs[0]}" rel="noopener">Avis Google</a></li></ul></div>

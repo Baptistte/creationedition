@@ -20,12 +20,12 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Point de départ : la veste brodée pour la capitainerie de Port-Fréjus (`veste-capitainerie-port-frejus-*.webp`), photo d'ouverture de l'accueil.
-- Anthracite de la polaire `#262325` (en-tête, ouvertures de page, appel au devis, pied de page), fil écru `#efe4d2`, magenta du logo `#d9006c` pour les actions.
-- La couture en zigzag (`.couture`, `couture.svg`) reprend celle de la veste. Elle ferme les ouvertures de page et relie les étapes.
-- Poppins 500 pour les titres, Inter pour le texte. Angles presque droits.
-- `.mur` : mur de réalisations bord à bord, un par service (graphisme, puis broderie).
-- Interdits : dégradés, halos, ombres sur les cartes, icônes décoratives, aplats pastel.
+Demande de Baptiste : fond clair, design brut, grille bento façon Apple.
+- Page blanche, gris `#f2f2f2` pour quelques tuiles, noir `#111` pour les contours (2 px) et les titres, magenta du logo `#d9006c` comme seul accent. Pas de fond sombre.
+- Poppins 700 serré pour les titres, Inter pour le texte.
+- `.bento` : grille de 12 colonnes ; `--l` = largeur, `--h` = hauteur. `.tuile` pour le texte, `<x-photo bento="colonnes,lignes,demi">` pour une photo avec son étiquette.
+- Accueil : la veste brodée pour la capitainerie de Port-Fréjus tient la grande tuile de droite.
+- Interdits : dégradés, halos, ombres, icônes décoratives.
 
 ## Style des textes
 - Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).
