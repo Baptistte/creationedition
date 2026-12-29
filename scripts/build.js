@@ -55,7 +55,7 @@ const articles = walk(join(SRC, 'articles')).filter((f) => f.endsWith('.html')).
 }).sort((a, b) => (b.published || '').localeCompare(a.published || '') || a.slug.localeCompare(b.slug));
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const frDate = (d, locale = 'fr-FR') => new Date(d + 'T12:00:00Z').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const card = (a) => `<li data-cat="${esc(a.category)}"><a href="${a.path}"${a.lang ? ` lang="${a.lang}"` : ''}>${a.photo ? photo(a.photo, { alt: '', sizes: '(min-width: 800px) 380px, 100vw' }) : ''}<span class="in"><span class="cat">${esc(a.category)}</span><strong>${esc(a.h1)}</strong><span class="desc">${esc(a.description)}</span></span></a></li>`;
+const card = (a) => `<li data-cat="${esc(a.category)}"><a href="${a.path}"${a.lang ? ` lang="${a.lang}"` : ''}>${a.photo ? photo(a.photo, { alt: '', sizes: '(min-width: 800px) 380px, 100vw' }) : ''}<span class="in"><span class="cat">${esc(a.category)}</span><strong>${esc(a.h1)}</strong><span class="desc">${a.lang === 'en' ? esc(a.description) : nbsp('>' + esc(a.description)).slice(1)}</span></span></a></li>`;
 
 // Balises maison : <x-photo>, <x-gallery>, <x-articles>
 function expand(html, file) {

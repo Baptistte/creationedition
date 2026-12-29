@@ -20,12 +20,18 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Identité d'origine du site, à conserver :
-- Poppins pour les titres, Inter pour le texte, hébergées sur le site.
-- Magenta `#d9006c`, dégradé vers le violet `#6366f1`, fonds pastel, cartes blanches arrondies avec ombre, pied de page ardoise.
-- Le logo de l'entreprise dans l'en-tête, le pied de page et l'onglet du navigateur.
+Méthode suivie : [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsky (CC BY 4.0).
+- La marque : le logo, le magenta `#d9006c`, Poppins 600 pour les titres, Inter pour le texte.
+- Les photos des réalisations portent la couleur. Autour : fond blanc, texte presque noir, filets fins.
+- Magenta réservé aux boutons, aux liens et au bandeau de devis.
+- Détail propre au site : le point de couture magenta (`<span class="fil">`), une fois par H1.
+- Interdits : dégradés, halos, ombres sur les cartes, pastilles, icônes décoratives, animations de survol qui déplacent.
 - Deux services, dans cet ordre : graphisme, puis broderie. Le web fait partie du graphisme, le yachting de la broderie.
-- Mot en dégradé : `<span class="satin">`, une fois par H1. Mot en magenta : `<span class="accent">`.
+
+## Style des textes
+- Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).
+- Pas de slogan, de superlatif, de point d'exclamation ni de tiret long.
+- Pas de statistique sans source.
 
 ## Format des fichiers
 Chaque page commence par un en-tête JSON en commentaire. Champs des pages :

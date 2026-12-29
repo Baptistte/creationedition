@@ -1,46 +1,45 @@
 <!--{
  "title": "Accessibilité web pour artisan : guide pratique 2026",
- "h1": "Accessibilité Web pour Artisan : Guide Pratique pour un Site Inclusif dans le Var en 2026",
- "description": "Rendre un site d'artisan accessible à tous : textes alternatifs, contrastes, navigation au clavier et règles WCAG expliqués, avec une liste de contrôle.",
- "lead": "En France, 12 millions de personnes vivent avec un handicap qui peut affecter leur navigation sur internet. Un site web accessible, c'est un site que davantage de vos clients potentiels dans le Var peuvent utiliser — et c'est aussi un site mieux référencé par Google. Ce guide pratique vous montre comment y parvenir simplement.",
+ "h1": "Rendre son site web accessible : guide pour artisans",
+ "description": "Contrastes, textes alternatifs, navigation au clavier : les réglages qui rendent le site d’un artisan utilisable par tous, et comment les vérifier.",
+ "lead": "Contrastes, textes alternatifs, navigation au clavier : les réglages qui rendent le site d’un artisan utilisable par tous, et comment les vérifier.",
  "category": "Web & référencement",
  "published": "2026-09-14",
- "updated": "2026-09-14",
+ "updated": "2026-12-29",
  "photo": "site-rucher-ecole-du-var",
  "related": [
   "vitesse-chargement-site-web-clients",
   "pages-indispensables-site-web-professionnel"
  ]
 }-->
-<h2>L'Accessibilité Web : de Quoi Parle-t-on ?</h2>
+<h2>L'accessibilité web : de quoi parle-t-on ?</h2>
 <p>L'accessibilité web (a11y) désigne la conception de sites web utilisables par le plus grand nombre, incluant les personnes ayant des handicaps visuels (malvoyance, daltonisme), auditifs, moteurs (utilisation du clavier seul) ou cognitifs. Les standards internationaux WCAG (Web Content Accessibility Guidelines) publiés par le W3C définissent les critères à respecter.</p>
 <p>En France, depuis la loi du 11 février 2005, <strong>les organismes publics sont obligés de respecter l'accessibilité</strong>. Pour les entreprises privées, ce n'est pas encore une obligation légale généralisée, mais c'est devenu un enjeu de responsabilité sociale, de bon sens commercial et de SEO.</p>
-<h2>Les Bénéfices Concrets pour votre Activité dans le Var</h2>
+<h2>Les bénéfices concrets pour votre activité dans le Var</h2>
 <ul>
-<li><strong>Plus de clients potentiels :</strong> 15 à 20 % de la population a un handicap pouvant affecter la navigation web. C'est autant de clients potentiels dans le Var qui pourraient être exclus de votre site sans accessibilité.</li>
-<li><strong>Meilleur SEO :</strong> les bonnes pratiques d'accessibilité et de SEO se recoupent fortement — alt text, structure H1/H2/H3, liens descriptifs, contenu lisible. Un site accessible est généralement mieux indexé par Google.</li>
+<li><strong>Meilleur SEO :</strong> les bonnes pratiques d'accessibilité et de SEO se recoupent fortement, alt text, structure H1/H2/H3, liens descriptifs, contenu lisible. Un site accessible est généralement mieux indexé par Google.</li>
 <li><strong>Meilleure expérience pour tous :</strong> un site avec bon contraste est plus lisible en plein soleil sur smartphone (usage fréquent sur la Côte d'Azur). Un site navigable au clavier est plus rapide pour les utilisateurs power users. L'accessibilité profite à tout le monde.</li>
 <li><strong>Image professionnelle :</strong> proposer un site accessible témoigne d'un soin porté à tous vos clients, quelle que soit leur situation.</li>
 </ul>
-<h2>Les 8 Critères d'Accessibilité Essentiels pour un Site Artisan</h2>
-<h3>1. Textes Alternatifs sur les Images (alt text)</h3>
+<h2>Les 8 critères d'accessibilité essentiels pour un site artisan</h2>
+<h3>1. Textes alternatifs sur les images (alt text)</h3>
 <p>Chaque image de votre site doit avoir un attribut <code>alt</code> décrivant son contenu. Cette description est lue par les lecteurs d'écran utilisés par les personnes malvoyantes, ET indexée par Google comme contenu textuel. Pour votre site artisan à Fréjus : <code>alt="polo bleu brodé logo entreprise BTP Fréjus Var"</code> vaut mieux que <code>alt="image"</code> ou rien du tout.</p>
-<h3>2. Contrastes de Couleurs Suffisants</h3>
+<h3>2. Contrastes de couleurs suffisants</h3>
 <p>Le rapport de contraste entre le texte et son arrière-plan doit être d'au moins <strong>4,5:1 pour le texte normal</strong> (WCAG AA) et 3:1 pour les grands titres. Testez avec le plugin Colour Contrast Analyser ou directement dans Chrome DevTools. Erreurs fréquentes : texte gris clair sur fond blanc, texte blanc sur fond pastel.</p>
-<h3>3. Navigation au Clavier Fonctionnelle</h3>
+<h3>3. Navigation au clavier fonctionnelle</h3>
 <p>Votre site doit être entièrement navigable sans souris, à la touche Tab. Chaque élément interactif (lien, bouton, formulaire) doit être atteignable et actionnable au clavier. Le focus (indicateur visuel de l'élément actif) doit être clairement visible. Testez en naviguant sur votre site uniquement à la touche Tab.</p>
-<h3>4. Hiérarchie des Titres Logique (H1 → H2 → H3)</h3>
-<p>Votre page doit avoir exactement un H1 (titre principal), puis des H2 pour les sections principales, H3 pour les sous-sections. Cette hiérarchie est lue par les lecteurs d'écran pour permettre aux utilisateurs de naveguer par titres — et c'est aussi une bonne pratique SEO fondamentale. Ne sautez pas de niveau (H1 → H3) et ne choisissez pas un niveau de titre pour son style visuel.</p>
-<h3>5. Liens et Boutons Descriptifs</h3>
-<p>Évitez les textes de liens génériques comme "Cliquez ici" ou "En savoir plus" sans contexte. Préférez des textes descriptifs : "Voir nos réalisations de broderie pour entreprises dans le Var" ou "Demander un devis personnalisation textile". Ces textes sont lus hors contexte par les lecteurs d'écran — ils doivent être compréhensibles seuls.</p>
-<h3>6. Formulaires Accessibles</h3>
-<p>Chaque champ de votre formulaire de contact doit avoir un <code>&lt;label&gt;</code> explicitement associé (attribut <code>for</code> = <code>id</code> du champ). Ne remplacez pas le label par un placeholder — le placeholder disparaît à la saisie et n'est pas toujours lisible par les lecteurs d'écran. Les messages d'erreur doivent décrire précisément comment corriger le problème.</p>
-<h3>7. Taille de Texte Suffisante et Responsive</h3>
-<p>Le texte de base ne doit pas être inférieur à 16px (1rem). Sur mobile, il doit être lisible sans zoomer. Vérifiez que vos marges et paddings offrent suffisamment d'espace de lecture — un artisan ou commerçant du Var dont le site est illisible sur le smartphone d'un client en plein soleil rate sa conversion.</p>
-<h3>8. Sous-Titres sur Vidéos et Transcriptions Audio</h3>
+<h3>4. Hiérarchie des titres logique (H1 : H2, H3)</h3>
+<p>Votre page doit avoir exactement un H1 (titre principal), puis des H2 pour les sections principales, H3 pour les sous-sections. Cette hiérarchie est lue par les lecteurs d'écran pour permettre aux utilisateurs de naveguer par titres, et c'est aussi une bonne pratique SEO fondamentale. Ne sautez pas de niveau (H1 → H3) et ne choisissez pas un niveau de titre pour son style visuel.</p>
+<h3>5. Liens et boutons descriptifs</h3>
+<p>Évitez les textes de liens génériques comme "Cliquez ici" ou "En savoir plus" sans contexte. Préférez des textes descriptifs : "Voir nos réalisations de broderie pour entreprises dans le Var" ou "Demander un devis personnalisation textile". Ces textes sont lus hors contexte par les lecteurs d'écran : ils doivent être compréhensibles seuls.</p>
+<h3>6. Formulaires accessibles</h3>
+<p>Chaque champ de votre formulaire de contact doit avoir un <code>&lt;label&gt;</code> explicitement associé (attribut <code>for</code> = <code>id</code> du champ). Ne remplacez pas le label par un placeholder, le placeholder disparaît à la saisie et n'est pas toujours lisible par les lecteurs d'écran. Les messages d'erreur doivent décrire précisément comment corriger le problème.</p>
+<h3>7. Taille de texte suffisante et responsive</h3>
+<p>Le texte de base ne doit pas être inférieur à 16px (1rem). Sur mobile, il doit être lisible sans zoomer. Vérifiez que vos marges et paddings offrent suffisamment d'espace de lecture : un artisan ou commerçant du Var dont le site est illisible sur le smartphone d'un client en plein soleil rate sa conversion.</p>
+<h3>8. Sous-titres sur vidéos et transcriptions audio</h3>
 <p>Si votre site contient des vidéos (présentation de l'atelier, tutoriels) ou du contenu audio, ajoutez des sous-titres ou une transcription textuelle. This helps les personnes sourdes ou malentendantes, mais aussi les utilisateurs qui regardent sans son (très fréquent sur mobile).</p>
 <div class="note">
-<h3>Checklist Rapide Accessibilité pour votre Site Artisan</h3>
+<h3>Checklist rapide accessibilité pour votre site artisan</h3>
 <ul>
 <li>Toutes mes images ont un attribut alt descriptif</li>
 <li>Le contraste texte/fond est ≥ 4,5:1 (testé avec un outil)</li>
@@ -52,10 +51,10 @@
 <li>Je dispose d'un lien "Aller au contenu" en début de page</li>
 </ul>
 </div>
-<h2>Outil Gratuit : Tester l'Accessibilité de votre Site</h2>
+<h2>Outil gratuit : tester l'accessibilité de votre site</h2>
 <ul>
-<li><strong>WAVE (wave.webaim.org)</strong> — analyse en ligne gratuite, identifie les erreurs et avertissements d'accessibilité avec visuel sur la page</li>
-<li><strong>Axe DevTools</strong> — extension Chrome gratuite, excellent pour les développeurs</li>
-<li><strong>Google Lighthouse</strong> — intégré aux DevTools Chrome, fournit un score accessibilité parmi les métriques web</li>
-<li><strong>Colour Contrast Analyser</strong> — logiciel gratuit pour tester les contrastes de couleurs</li>
+<li><strong>WAVE (wave.webaim.org)</strong> : analyse en ligne gratuite, identifie les erreurs et avertissements d'accessibilité avec visuel sur la page</li>
+<li><strong>Axe DevTools</strong> : extension Chrome gratuite, excellent pour les développeurs</li>
+<li><strong>Google Lighthouse</strong> : intégré aux DevTools Chrome, fournit un score accessibilité parmi les métriques web</li>
+<li><strong>Colour Contrast Analyser</strong> : logiciel gratuit pour tester les contrastes de couleurs</li>
 </ul>
