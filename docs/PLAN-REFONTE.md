@@ -20,13 +20,14 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Méthode suivie : [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsky (CC BY 4.0).
-- La marque : le logo, le magenta `#d9006c`, Poppins 600 pour les titres, Inter pour le texte.
-- Les photos des réalisations portent la couleur. Autour : fond blanc, texte presque noir, filets fins.
-- Magenta réservé aux boutons, aux liens et au bandeau de devis.
-- Détail propre au site : le point de couture magenta (`<span class="fil">`), une fois par H1.
-- Interdits : dégradés, halos, ombres sur les cartes, pastilles, icônes décoratives, animations de survol qui déplacent.
-- Deux services, dans cet ordre : graphisme, puis broderie. Le web fait partie du graphisme, le yachting de la broderie.
+Modèle : Figma (page noir et blanc interrompue par de grands aplats de couleur, titres très grands), adapté à la marque.
+- La marque : le logo, le magenta `#d9006c`, Poppins 600 pour les titres, Inter pour le texte. Sur fond noir, `logo-creation-edition-clair.png`.
+- Accueil : photo du port en plein écran (`public/img/accueil-port-{900,1600,2400}.webp`), titre posé en bas.
+- Une couleur par service : rose `#ffd3e4` pour le graphisme, bleu clair `#cfe5f1` pour la broderie et le yachting, sable `#f4eadb` ailleurs. Réglé dans `src/layout.js` (`theme`).
+- `.bloc` : grand aplat d'un service. `.film` : pellicule de photos à faire défiler. `.section--ink` : panneau noir.
+- Point de couture magenta (`<span class="fil">`), une fois par H1.
+- Interdits : dégradés de couleurs, halos, ombres sur les cartes, icônes décoratives.
+- Deux services, dans cet ordre : graphisme, puis broderie.
 
 ## Style des textes
 - Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).
