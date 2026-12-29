@@ -1,0 +1,114 @@
+<!--{
+ "title": "Contact et devis gratuit | Création Édition & Broderie, Fréjus",
+ "description": "Demandez un devis gratuit pour une broderie, un flocage, un logo, des imprimés ou un site internet. Atelier à Fréjus, sur rendez-vous, 09 80 77 76 52.",
+ "crumb": "Contact",
+ "updated": "2026-12-29",
+ "cta": false
+}-->
+<header class="page-head page-head--solo"><div class="wrap">
+<h1>Demandez votre <span class="satin">devis</span></h1>
+<p class="lead">Décrivez votre projet dans le formulaire, par email ou au téléphone. Le devis est gratuit.</p>
+</div></header>
+
+<section class="section"><div class="wrap split split--wide-left split--top">
+<div>
+<h2>Votre projet</h2>
+<form id="contact-form" class="form">
+<div><label for="firstname">Prénom</label><input type="text" id="firstname" name="firstname" autocomplete="given-name" maxlength="100" required></div>
+<div><label for="lastname">Nom</label><input type="text" id="lastname" name="lastname" autocomplete="family-name" maxlength="100" required></div>
+<div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></div>
+<div><label for="phone">Téléphone (facultatif)</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+<div class="full"><label for="service">Service souhaité</label><select id="service" name="service" required>
+<option value="">Sélectionnez un service</option>
+<option value="logo">Logo &amp; identité visuelle</option>
+<option value="print">Supports imprimés</option>
+<option value="web">Création de site internet</option>
+<option value="broderie">Broderie personnalisée</option>
+<option value="flocage">Flocage &amp; marquage</option>
+<option value="vetements">Vêtements de travail</option>
+</select></div>
+<div class="full"><label for="message">Message</label><textarea id="message" name="message" rows="6" maxlength="2000" required></textarea></div>
+<div class="full"><label class="check" for="privacy"><input type="checkbox" id="privacy" name="privacy" required><span>J’accepte la <a href="/politique-de-confidentialite/">politique de confidentialité</a></span></label></div>
+<div class="full"><button type="submit" id="submit-btn" class="btn">Envoyer le message</button></div>
+<p class="status full" id="form-status" role="status"></p>
+</form>
+<noscript><p>Le formulaire a besoin de JavaScript. Vous pouvez aussi écrire à <a href="mailto:emiliecreationbroderie@gmail.com">emiliecreationbroderie@gmail.com</a>.</p></noscript>
+</div>
+<div>
+<h2>L’atelier</h2>
+<dl class="facts">
+<div><dt>Téléphone</dt><dd><a href="tel:+33980777652">09 80 77 76 52</a></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:emiliecreationbroderie@gmail.com">emiliecreationbroderie@gmail.com</a></dd></div>
+<div><dt>Adresse</dt><dd>25 Place Dei Doufin, Le Paladien 7D<br>83600 Fréjus<br><a href="https://www.google.com/maps/search/?api=1&amp;query=25+Place+Dei+Doufin+83600+Fr%C3%A9jus" rel="noopener">Voir sur Google Maps</a></dd></div>
+<div><dt>Horaires</dt><dd>Du lundi au vendredi, 9 h à 17 h<br>Fermé le samedi et le dimanche<br>Atelier ouvert sur rendez-vous</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="section section--cloth"><div class="wrap">
+<h2>Ce qu’il faut préparer</h2>
+<p class="lead">Ces quatre informations aident à établir votre devis. S’il vous en manque une, écrivez quand même : nous la préciserons ensemble.</p>
+<dl class="facts">
+<div><dt>Le support</dt><dd>Polo, tablier, casquette, serviette, carte de visite, flyer ou site. Dites aussi si vous fournissez les vêtements.</dd></div>
+<div><dt>La quantité</dt><dd>Même approximative, avec les tailles et les couleurs pour du textile. C’est possible dès une pièce.</dd></div>
+<div><dt>Le visuel</dt><dd>Indiquez si vous avez un logo et sous quel format. Sans logo, le studio peut le créer ou le redessiner.</dd></div>
+<div><dt>La date</dt><dd>Un événement, une ouverture, un début de saison : donnez la date à laquelle vous devez être livré.</dd></div>
+</dl>
+<p>Le formulaire n’accepte pas de pièce jointe. Envoyez votre logo ou vos photos à <a href="mailto:emiliecreationbroderie@gmail.com">emiliecreationbroderie@gmail.com</a>.</p>
+</div></section>
+
+<script>
+(() => {
+  const form = document.getElementById('contact-form');
+  const button = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  const label = button.textContent;
+  const say = (text, ok) => {
+    if (ok === undefined) delete status.dataset.ok; else status.dataset.ok = ok;
+    status.textContent = text;
+  };
+  const post = (name, body) => fetch('/.netlify/functions/' + name, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = 'Envoi en cours…';
+    say('Envoi en cours…');
+    const value = (id) => document.getElementById(id).value;
+    const formData = {
+      firstname: value('firstname'),
+      lastname: value('lastname'),
+      email: value('email'),
+      phone: value('phone'),
+      service: value('service'),
+      message: value('message')
+    };
+    try {
+      // 1. Enregistrement dans l'espace d'administration, sans bloquer l'email
+      post('contact-submit', {
+        prenom: formData.firstname,
+        nom: formData.lastname,
+        email: formData.email,
+        telephone: formData.phone,
+        service: formData.service,
+        message: formData.message
+      }).catch(() => {});
+      // 2. Email envoyé à l'atelier
+      const response = await post('send-email', formData);
+      if (!response.ok) throw new Error('Erreur envoi');
+      form.reset();
+      say('Votre message est bien envoyé. Émilie vous répondra dès que possible.', true);
+    } catch (error) {
+      say('Le message n’est pas parti. Réessayez, appelez le 09 80 77 76 52 ou écrivez à emiliecreationbroderie@gmail.com.', false);
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+})();
+</script>

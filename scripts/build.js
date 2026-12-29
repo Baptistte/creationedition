@@ -42,7 +42,7 @@ const figure = (slug, o = {}) => {
   const p = photos[slug];
   const img = photo(slug, o);
   const cap = o.caption ?? [p.client && `<b>${esc(p.client)}</b>`, esc(p.technique)].filter(Boolean).join(' ');
-  return `<figure class="photo${o.cls ? ' ' + o.cls : ''}"${o.filter ? ` data-cat="${p.cat}"` : ''}>${img}<figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="photo${o.cls ? ' ' + o.cls : ''}" data-kind="${p.cat}"${o.filter ? ` data-cat="${p.cat}"` : ''}>${img}<figcaption>${cap}</figcaption></figure>`;
 };
 const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? true]));
 
@@ -121,6 +121,7 @@ for (const p of [...pages, ...articles]) {
   }
   const related = isArticle ? (p.related?.length ? p.related.map((s) => { if (!bySlug[s]) throw new Error(`Article lié inconnu « ${s} » dans ${p.slug}`); return bySlug[s]; })
     : articles.filter((a) => a !== p && a.category === p.category).slice(0, 3)).map(card).join('') : '';
+  if (p.lang !== 'en') for (const k of ['h1', 'lead', 'ctaTitle', 'ctaText']) if (p[k]) p[k] = nbsp('>' + p[k]).slice(1);
   const html = layout({ p, body, crumbs, toc, related, isArticle, site, assets, esc, frDate, photo, photos });
   const file = join(DIST, p.path.endsWith('/') ? p.path + 'index.html' : p.path);
   mkdirSync(dirname(file), { recursive: true });
