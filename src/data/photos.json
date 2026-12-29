@@ -1,0 +1,553 @@
+{
+ "sac-brode-seaview-progress": {
+  "alt": "Sac de voyage noir brodé du logo Seaview Progress en blanc, rouge et bleu",
+  "cat": "broderie",
+  "client": "Seaview Progress",
+  "technique": "Broderie sur sac",
+  "w": 3000,
+  "h": 2000,
+  "sizes": [
+   480,
+   900,
+   1600
+  ],
+  "from": "/assets/images/realisations/broderie/broderie5.png"
+ },
+ "doudoune-brodee-homesmartdesign": {
+  "alt": "Doudounes noires brodées du logo HomeSmartDesign, version poitrine et version dos",
+  "cat": "broderie",
+  "client": "HomeSmartDesign",
+  "technique": "Broderie sur doudoune",
+  "w": 1599,
+  "h": 1066,
+  "sizes": [
+   480,
+   900,
+   1599
+  ],
+  "from": "/assets/images/realisations/broderie/broderie7.png"
+ },
+ "casquette-brodee-ancre": {
+  "alt": "Casquette beige avec écusson brodé représentant une ancre marine et une étoile rouge",
+  "cat": "broderie",
+  "client": "",
+  "technique": "Broderie sur casquette",
+  "w": 1536,
+  "h": 1024,
+  "sizes": [
+   480,
+   900,
+   1536
+  ],
+  "from": "/assets/images/realisations/broderie/casquette_test.png"
+ },
+ "tablier-brode-brasserie-le-bistrot": {
+  "alt": "Tablier noir brodé et menus imprimés assortis pour la Brasserie Le Bistrot",
+  "cat": "broderie",
+  "client": "Brasserie Le Bistrot",
+  "technique": "Broderie et menus",
+  "w": 1200,
+  "h": 800,
+  "sizes": [
+   480,
+   900,
+   1200
+  ],
+  "from": "/assets/images/realisations/broderie/broderie6.png"
+ },
+ "serviettes-brodees-la-pura-vida": {
+  "alt": "Serviettes éponge brodées La Pura Vida en vert, avec la carte imprimée du restaurant",
+  "cat": "broderie",
+  "client": "La Pura Vida",
+  "technique": "Broderie sur serviettes et cartes",
+  "w": 1280,
+  "h": 854,
+  "sizes": [
+   480,
+   900,
+   1280
+  ],
+  "from": "/assets/images/realisations/broderie/broderie1bienredim.png"
+ },
+ "textiles-brodes-fraicheur-agrumes": {
+  "alt": "Polos et doudoune brodés d’un arbre orange et bleu pour Fraîcheur Agrumes",
+  "cat": "broderie",
+  "client": "Fraîcheur Agrumes",
+  "technique": "Broderie sur vêtements de travail",
+  "w": 567,
+  "h": 378,
+  "sizes": [
+   480,
+   567
+  ],
+  "from": "/assets/images/realisations/broderie/broderie1.png"
+ },
+ "polos-brodes-abry": {
+  "alt": "Polos noirs et sacoche brodés du logo Abry, avec prénom",
+  "cat": "broderie",
+  "client": "Abry",
+  "technique": "Broderie sur polos et sacoche",
+  "w": 567,
+  "h": 378,
+  "sizes": [
+   480,
+   567
+  ],
+  "from": "/assets/images/realisations/broderie/broderie2.png"
+ },
+ "peignoirs-brodes": {
+  "alt": "Peignoir et serviettes éponge brodés ton foncé",
+  "cat": "broderie",
+  "client": "",
+  "technique": "Broderie sur linge éponge",
+  "w": 567,
+  "h": 378,
+  "sizes": [
+   480,
+   567
+  ],
+  "from": "/assets/images/realisations/broderie/broderie3.png"
+ },
+ "tabliers-brodes-cavo": {
+  "alt": "Rangée de tabliers noirs brodés du logo doré Cavo, suspendus sur cintres",
+  "cat": "broderie",
+  "client": "Cavo",
+  "technique": "Broderie en série",
+  "w": 567,
+  "h": 378,
+  "sizes": [
+   480,
+   567
+  ],
+  "from": "/assets/images/realisations/broderie/broderie4.png"
+ },
+ "tablier-traiteur-le-van-dam": {
+  "alt": "Textile noir brodé Traiteur Le Van Dam et dépliants imprimés assortis",
+  "cat": "broderie",
+  "client": "Traiteur Le Van Dam",
+  "technique": "Broderie et dépliants",
+  "w": 1080,
+  "h": 720,
+  "sizes": [
+   480,
+   900,
+   1080
+  ],
+  "from": "/assets/images/realisations/broderie/broderieResize1.png"
+ },
+ "tablier-brode-la-bella-trattoria": {
+  "alt": "Tablier noir brodé La Bella Trattoria avec toque et spatules",
+  "cat": "broderie",
+  "client": "La Bella Trattoria",
+  "technique": "Broderie sur tablier",
+  "w": 1080,
+  "h": 720,
+  "sizes": [
+   480,
+   900,
+   1080
+  ],
+  "from": "/assets/images/realisations/broderie/broderieResize2.png"
+ },
+ "textiles-brodes-maiva": {
+  "alt": "Vêtement noir marqué du logo doré Maïva avec cartes et support assortis",
+  "cat": "broderie",
+  "client": "Maïva",
+  "technique": "Identité et textile",
+  "w": 1080,
+  "h": 720,
+  "sizes": [
+   480,
+   900,
+   1080
+  ],
+  "from": "/assets/images/realisations/toutResize.png"
+ },
+ "flocage-ben-nam-muay-thai": {
+  "alt": "Tee-shirts noirs du club de muay-thaï Ben-Nam 2, logo requin violet, cœur et dos",
+  "cat": "flocage",
+  "client": "Ben-Nam 2",
+  "technique": "Flocage de tee-shirts",
+  "w": 749,
+  "h": 499,
+  "sizes": [
+   480,
+   749
+  ],
+  "from": "/assets/images/realisations/floquage/floquage1.png"
+ },
+ "textiles-old-school": {
+  "alt": "Tee-shirts, casquette et gourde marqués du logo Old School",
+  "cat": "flocage",
+  "client": "Old School",
+  "technique": "Textiles et objets",
+  "w": 749,
+  "h": 499,
+  "sizes": [
+   480,
+   749
+  ],
+  "from": "/assets/images/realisations/floquage/floquage2.png"
+ },
+ "gourde-personnalisee": {
+  "alt": "Gourde noire marquée d’un motif blanc et doré",
+  "cat": "flocage",
+  "client": "",
+  "technique": "Marquage sur objet",
+  "w": 765,
+  "h": 510,
+  "sizes": [
+   480,
+   765
+  ],
+  "from": "/assets/images/realisations/floquage/floquage3.png"
+ },
+ "flocage-swin-cool": {
+  "alt": "Tee-shirts et casquette noirs avec visuel multicolore Swin’cool",
+  "cat": "flocage",
+  "client": "Swin’cool",
+  "technique": "Flocage multicolore",
+  "w": 749,
+  "h": 499,
+  "sizes": [
+   480,
+   749
+  ],
+  "from": "/assets/images/realisations/floquage/floquage4.png"
+ },
+ "flocage-umami-sushi": {
+  "alt": "Tee-shirts gris, bleus et noirs marqués Umami Sushi avec branche de cerisier rose",
+  "cat": "flocage",
+  "client": "Umami Sushi",
+  "technique": "Flocage de tee-shirts",
+  "w": 749,
+  "h": 499,
+  "sizes": [
+   480,
+   749
+  ],
+  "from": "/assets/images/realisations/floquage/floquage5.png"
+ },
+ "flocage-vikings-parc": {
+  "alt": "Tee-shirt noir marqué Vikings Parc en lettres orange",
+  "cat": "flocage",
+  "client": "Vikings Parc",
+  "technique": "Flocage de tee-shirts",
+  "w": 765,
+  "h": 510,
+  "sizes": [
+   480,
+   765
+  ],
+  "from": "/assets/images/realisations/floquage/floquage6.png"
+ },
+ "flocage-les-jardins-d-aurelien": {
+  "alt": "Tee-shirts verts, beiges et noirs et sac en jute marqués LJA Les Jardins d’Aurélien",
+  "cat": "flocage",
+  "client": "Les Jardins d’Aurélien",
+  "technique": "Vêtements de travail et sac",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   480,
+   900,
+   1500
+  ],
+  "from": "/assets/images/realisations/floquage/floquageremid.jpg"
+ },
+ "logo-guillaume-anim-event": {
+  "alt": "Logo Guillaume Anim Event : signature manuscrite reliée à un micro",
+  "cat": "logo",
+  "client": "Guillaume Anim’Event",
+  "technique": "Création de logo",
+  "w": 788,
+  "h": 526,
+  "sizes": [
+   480,
+   788
+  ],
+  "from": "/assets/images/realisations/logo/logo1-1.png"
+ },
+ "logo-ase-alternative-solution-electrique": {
+  "alt": "Logo ASE Alternative Solution Électrique avec trois pictogrammes verts",
+  "cat": "logo",
+  "client": "ASE",
+  "technique": "Création de logo",
+  "w": 788,
+  "h": 526,
+  "sizes": [
+   480,
+   788
+  ],
+  "from": "/assets/images/realisations/logo/logo2-1.png"
+ },
+ "logo-bibo": {
+  "alt": "Logo bleu montrant deux mains qui se transmettent une clé",
+  "cat": "logo",
+  "client": "Bibo",
+  "technique": "Création de logo",
+  "w": 788,
+  "h": 526,
+  "sizes": [
+   480,
+   788
+  ],
+  "from": "/assets/images/realisations/logo/logo3-1.png"
+ },
+ "logo-o-gourmandises": {
+  "alt": "Logo de la boulangerie pâtisserie artisanale Ô Gourmandises avec épis et panier de pains",
+  "cat": "logo",
+  "client": "Ô Gourmandises",
+  "technique": "Création de logo",
+  "w": 701,
+  "h": 468,
+  "sizes": [
+   480,
+   701
+  ],
+  "from": "/assets/images/realisations/logo/logo4-1.png"
+ },
+ "flyers-loisirs-nature": {
+  "alt": "Flyers recto verso turquoise et brun pour des activités de loisirs en nature",
+  "cat": "print",
+  "client": "",
+  "technique": "Flyers recto verso",
+  "w": 1181,
+  "h": 788,
+  "sizes": [
+   480,
+   900,
+   1181
+  ],
+  "from": "/assets/images/realisations/print/flyeredim1.png"
+ },
+ "cartes-de-visite-clients": {
+  "alt": "Assortiment de cartes de visite imprimées pour des restaurants, artisans et services",
+  "cat": "print",
+  "client": "",
+  "technique": "Cartes de visite",
+  "w": 1080,
+  "h": 720,
+  "sizes": [
+   480,
+   900,
+   1080
+  ],
+  "from": "/assets/images/realisations/print/flyerResize1.png"
+ },
+ "flyers-parc-aventure": {
+  "alt": "Flyers rouges et verts pour un parc aventure accrobranche et paintball",
+  "cat": "print",
+  "client": "Parc Aventure",
+  "technique": "Flyers",
+  "w": 590,
+  "h": 394,
+  "sizes": [
+   480,
+   590
+  ],
+  "from": "/assets/images/realisations/print/print1.png"
+ },
+ "magazine-info-services": {
+  "alt": "Couverture du magazine gratuit Info Services",
+  "cat": "print",
+  "client": "Info Services",
+  "technique": "Édition",
+  "w": 425,
+  "h": 284,
+  "sizes": [
+   425
+  ],
+  "from": "/assets/images/realisations/print/print2.png"
+ },
+ "flyers-krav-maga": {
+  "alt": "Flyers noirs et orange pour des cours de krav maga",
+  "cat": "print",
+  "client": "KMG Krav Maga",
+  "technique": "Flyers",
+  "w": 638,
+  "h": 425,
+  "sizes": [
+   480,
+   638
+  ],
+  "from": "/assets/images/realisations/print/print3.png"
+ },
+ "flyers-carrosserie": {
+  "alt": "Planche de flyers de style bande dessinée pour une carrosserie",
+  "cat": "print",
+  "client": "Carrosserie Benoît Richard",
+  "technique": "Flyers",
+  "w": 566,
+  "h": 378,
+  "sizes": [
+   480,
+   566
+  ],
+  "from": "/assets/images/realisations/print/print4.png"
+ },
+ "depliants-selestiboat": {
+  "alt": "Dépliants d’une société de location de bateaux à Port-Fréjus",
+  "cat": "print",
+  "client": "Selestiboat",
+  "technique": "Dépliants",
+  "w": 443,
+  "h": 296,
+  "sizes": [
+   443
+  ],
+  "from": "/assets/images/realisations/print/print5.png"
+ },
+ "guide-des-festivites-2024": {
+  "alt": "Brochures Guide des festivités 2024 illustrées de palmiers et d’une foule",
+  "cat": "print",
+  "client": "Comité des fêtes",
+  "technique": "Brochure",
+  "w": 567,
+  "h": 378,
+  "sizes": [
+   480,
+   567
+  ],
+  "from": "/assets/images/realisations/print/print6.png"
+ },
+ "panneau-carrosserie-benoit-richard": {
+  "alt": "Panneau publicitaire coloré de la Carrosserie Benoît Richard à Roquebrune-sur-Argens",
+  "cat": "print",
+  "client": "Carrosserie Benoît Richard",
+  "technique": "Panneau publicitaire",
+  "w": 796,
+  "h": 531,
+  "sizes": [
+   480,
+   796
+  ],
+  "from": "/assets/images/realisations/print/print7.png"
+ },
+ "site-fleurs-de-nila": {
+  "alt": "Page d’accueil du site de la fleuriste Fleurs de Nila",
+  "cat": "web",
+  "client": "Fleurs de Nila",
+  "technique": "Site internet",
+  "w": 3420,
+  "h": 1806,
+  "sizes": [
+   480,
+   900,
+   1600
+  ],
+  "from": "/assets/images/realisations/siteFleuriste1.png"
+ },
+ "site-lex-tripalium": {
+  "alt": "Page d’accueil bordeaux illustrée de gravures du site Lex Tripalium",
+  "cat": "web",
+  "client": "Lex Tripalium",
+  "technique": "Site internet",
+  "w": 1200,
+  "h": 611,
+  "sizes": [
+   480,
+   900,
+   1200
+  ],
+  "from": "/assets/images/realisations/sitelextripalium.jpg"
+ },
+ "site-rucher-ecole-du-var": {
+  "alt": "Page d’accueil orangée du site du Rucher École du Var",
+  "cat": "web",
+  "client": "Rucher École du Var",
+  "technique": "Site internet",
+  "w": 3416,
+  "h": 1808,
+  "sizes": [
+   480,
+   900,
+   1600
+  ],
+  "from": "/assets/images/realisations/sitewebabeille.png"
+ },
+ "tablier-comite-des-fetes": {
+  "alt": "Tablier noir brodé de l’écusson d’un comité des fêtes",
+  "cat": "broderie",
+  "client": "Comité des fêtes",
+  "technique": "Broderie sur tablier",
+  "w": 1079,
+  "h": 1118,
+  "sizes": [
+   480,
+   900,
+   1079
+  ],
+  "from": "/assets/images/services/yachting/broderie-premium-yachting-french-riviera.jpg"
+ },
+ "sangles-brodees-yacht": {
+  "alt": "Sangles noires brodées aux noms Ultramarine et Home Run",
+  "cat": "yachting",
+  "client": "Ultramarine, Home Run",
+  "technique": "Broderie sur sangles",
+  "w": 1079,
+  "h": 804,
+  "sizes": [
+   480,
+   900,
+   1079
+  ],
+  "from": "/assets/images/services/yachting/broderie-uniforme-yacht-cote-azur-2.jpg"
+ },
+ "casquette-sac-port-grimaud": {
+  "alt": "Casquette marine et sac en jute brodés des escales Port Grimaud, Calvi, Bastia, île d’Elbe",
+  "cat": "yachting",
+  "client": "",
+  "technique": "Casquette et sac brodés",
+  "w": 1079,
+  "h": 1269,
+  "sizes": [
+   480,
+   900,
+   1079
+  ],
+  "from": "/assets/images/services/yachting/marquage-yacht-crew-uniform-1.jpg"
+ },
+ "serviettes-brodees-miracle-shape": {
+  "alt": "Pile de serviettes nid d’abeille brodées Miracle Shape",
+  "cat": "broderie",
+  "client": "Miracle Shape",
+  "technique": "Broderie sur linge",
+  "w": 1047,
+  "h": 1209,
+  "sizes": [
+   480,
+   900,
+   1047
+  ],
+  "from": "/assets/images/services/yachting/marquage-yacht-crew-uniform-2.jpg"
+ },
+ "uniformes-yacht-my-china-girl": {
+  "alt": "Polo clair et casquettes marine brodés au nom du yacht My China Girl",
+  "cat": "yachting",
+  "client": "My China Girl",
+  "technique": "Uniformes d’équipage",
+  "w": 1079,
+  "h": 1437,
+  "sizes": [
+   480,
+   900,
+   1079
+  ],
+  "from": "/assets/images/services/yachting/personnalisation-textile-superyacht-1.jpg"
+ },
+ "polos-equipage-my-china-girl": {
+  "alt": "Polos blancs et casquettes marine brodés My China Girl",
+  "cat": "yachting",
+  "client": "My China Girl",
+  "technique": "Uniformes d’équipage",
+  "w": 1079,
+  "h": 1348,
+  "sizes": [
+   480,
+   900,
+   1079
+  ],
+  "from": "/assets/images/services/yachting/personnalisation-textile-superyacht-2.jpg"
+ }
+}
