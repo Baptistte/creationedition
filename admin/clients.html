@@ -156,8 +156,8 @@
                         <input type="text" class="form-input" id="nom" required placeholder="Dupont">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Prénom</label>
-                        <input type="text" class="form-input" id="prenom" placeholder="Marie">
+                        <label class="form-label">Prénom *</label>
+                        <input type="text" class="form-input" id="prenom" required placeholder="Marie">
                     </div>
                 </div>
 
@@ -220,6 +220,7 @@
 
 <script type="module">
 import { AuthManager, ApiClient } from './assets/js/auth.js';
+import { esc } from './assets/js/escape.js';
 
 await AuthManager.requireAuth();
 
@@ -292,17 +293,17 @@ function renderClients(clients) {
         return `<tr>
             <td>
                 <div style="display:flex;align-items:center;gap:10px">
-                    <div style="width:34px;height:34px;border-radius:9px;background:${color};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">${initials}</div>
+                    <div style="width:34px;height:34px;border-radius:9px;background:${color};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">${esc(initials)}</div>
                     <div>
-                        <div style="font-weight:600;font-size:13.5px">${c.nom} ${c.prenom || ''}</div>
-                        ${c.notes ? `<div style="font-size:11px;color:#94a3b8;margin-top:1px">${c.notes.substring(0,40)}${c.notes.length > 40 ? '…' : ''}</div>` : ''}
+                        <div style="font-weight:600;font-size:13.5px">${esc(c.nom)} ${esc(c.prenom)}</div>
+                        ${c.notes_internes ? `<div style="font-size:11px;color:#94a3b8;margin-top:1px">${esc(c.notes_internes.substring(0,40))}${c.notes_internes.length > 40 ? '…' : ''}</div>` : ''}
                     </div>
                 </div>
             </td>
-            <td style="color:#475569">${c.entreprise || '<span style="color:#cbd5e1">—</span>'}</td>
-            <td><a href="mailto:${c.email}" style="color:#6366f1;text-decoration:none;font-size:13px">${c.email}</a></td>
-            <td style="color:#475569;font-size:13px">${c.telephone || '<span style="color:#cbd5e1">—</span>'}</td>
-            <td style="color:#475569;font-size:13px">${c.ville || '<span style="color:#cbd5e1">—</span>'}</td>
+            <td style="color:#475569">${esc(c.entreprise) || '<span style="color:#cbd5e1">—</span>'}</td>
+            <td><a href="mailto:${esc(c.email)}" style="color:#6366f1;text-decoration:none;font-size:13px">${esc(c.email)}</a></td>
+            <td style="color:#475569;font-size:13px">${esc(c.telephone) || '<span style="color:#cbd5e1">—</span>'}</td>
+            <td style="color:#475569;font-size:13px">${esc(c.ville) || '<span style="color:#cbd5e1">—</span>'}</td>
             <td>
                 <div style="display:flex;gap:6px">
                     <button class="btn btn-secondary btn-sm" onclick="editClient(${c.id})">
@@ -347,9 +348,9 @@ window.openModal = (client = null) => {
         document.getElementById('email').value       = client.email || '';
         document.getElementById('telephone').value   = client.telephone || '';
         document.getElementById('adresse').value     = client.adresse || '';
-        document.getElementById('codePostal').value  = client.codePostal || '';
+        document.getElementById('codePostal').value  = client.code_postal || '';
         document.getElementById('ville').value       = client.ville || '';
-        document.getElementById('notes').value       = client.notes || '';
+        document.getElementById('notes').value       = client.notes_internes || '';
         currentEditId = client.id;
     } else {
         title.textContent = 'Nouveau client';
@@ -394,9 +395,9 @@ document.getElementById('clientForm').addEventListener('submit', async (e) => {
         email:      document.getElementById('email').value,
         telephone:  document.getElementById('telephone').value || null,
         adresse:    document.getElementById('adresse').value || null,
-        codePostal: document.getElementById('codePostal').value || null,
+        code_postal: document.getElementById('codePostal').value || null,
         ville:      document.getElementById('ville').value || null,
-        notes:      document.getElementById('notes').value || null,
+        notes_internes: document.getElementById('notes').value || null,
     };
 
     const btn = e.target.querySelector('[type=submit]');

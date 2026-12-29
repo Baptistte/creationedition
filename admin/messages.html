@@ -175,6 +175,7 @@
 
 <script type="module">
 import { AuthManager, ApiClient } from './assets/js/auth.js';
+import { esc } from './assets/js/escape.js';
 
 await AuthManager.requireAuth();
 
@@ -236,7 +237,7 @@ function sBadge(m) {
         traite:   ['badge-success',  'Traité'],
     };
     const [c, l] = map[m.statut] || ['badge-neutral', m.statut || '—'];
-    return `<span class="badge ${c}"><span class="badge-dot"></span>${l}</span>`;
+    return `<span class="badge ${c}"><span class="badge-dot"></span>${esc(l)}</span>`;
 }
 
 // ── Filtrage ───────────────────────────────────────
@@ -281,19 +282,19 @@ function renderList() {
 
         return `<div class="msg-card${unread ? ' is-unread' : ''}${active ? ' is-active' : ''}" data-id="${m.id}" onclick="selectMsg(${m.id})">
             <div class="msg-card-top">
-                <div class="msg-avatar" style="background:${col}">${ini}</div>
+                <div class="msg-avatar" style="background:${col}">${esc(ini)}</div>
                 <div class="msg-meta">
                     <div class="msg-meta-row1">
-                        <div class="msg-sender">${m.prenom || ''} ${m.nom || ''}</div>
+                        <div class="msg-sender">${esc(m.prenom)} ${esc(m.nom)}</div>
                         <div class="msg-time">${relTime(m.date_reception)}</div>
                     </div>
-                    <div class="msg-email">${m.email || ''}</div>
-                    <div class="msg-preview">${prev}</div>
+                    <div class="msg-email">${esc(m.email)}</div>
+                    <div class="msg-preview">${esc(prev)}</div>
                 </div>
             </div>
             <div class="msg-card-foot">
                 ${sBadge(m)}
-                ${m.service_interesse ? `<span class="badge badge-neutral" style="font-size:10px">${m.service_interesse}</span>` : ''}
+                ${m.service_interesse ? `<span class="badge badge-neutral" style="font-size:10px">${esc(m.service_interesse)}</span>` : ''}
                 ${unread ? '<div class="unread-dot"></div>' : ''}
             </div>
         </div>`;
@@ -307,17 +308,17 @@ function renderDetail(m) {
     document.getElementById('detailPane').innerHTML = `
         <div class="detail-header">
             <div class="detail-from">
-                <div class="detail-avatar" style="background:${col}">${ini}</div>
+                <div class="detail-avatar" style="background:${col}">${esc(ini)}</div>
                 <div>
-                    <div class="detail-name">${m.prenom || ''} ${m.nom || ''}</div>
+                    <div class="detail-name">${esc(m.prenom)} ${esc(m.nom)}</div>
                     <div class="detail-metas">
                         <div class="detail-meta-item">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            <a href="mailto:${m.email || ''}" style="color:inherit;text-decoration:none">${m.email || '—'}</a>
+                            <a href="mailto:${esc(m.email)}" style="color:inherit;text-decoration:none">${esc(m.email || '—')}</a>
                         </div>
                         ${m.telephone ? `<div class="detail-meta-item">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.62 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012.54 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.17 6.17l1.28-.88a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                            <a href="tel:${m.telephone}" style="color:inherit;text-decoration:none">${m.telephone}</a>
+                            <a href="tel:${esc(m.telephone)}" style="color:inherit;text-decoration:none">${esc(m.telephone)}</a>
                         </div>` : ''}
                         <div class="detail-meta-item">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -345,9 +346,9 @@ function renderDetail(m) {
         <div class="detail-body">
             ${m.service_interesse ? `<div class="detail-service-chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
-                ${m.service_interesse}
+                ${esc(m.service_interesse)}
             </div>` : ''}
-            <div class="detail-bubble">${(m.message || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+            <div class="detail-bubble">${esc(m.message)}</div>
         </div>`;
 }
 
@@ -438,7 +439,7 @@ window.loadMessages = async (spinner = true) => {
     } catch (e) {
         console.error(e);
         toast('Erreur de chargement', 'err');
-        document.getElementById('msgList').innerHTML = `<div class="empty-state"><div class="empty-state-title">Erreur</div><div class="empty-state-desc">${e.message}</div></div>`;
+        document.getElementById('msgList').innerHTML = `<div class="empty-state"><div class="empty-state-title">Erreur</div><div class="empty-state-desc">${esc(e.message)}</div></div>`;
     }
 };
 

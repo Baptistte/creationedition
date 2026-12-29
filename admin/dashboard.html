@@ -245,6 +245,7 @@
 
 <script type="module">
 import { AuthManager } from './assets/js/auth.js';
+import { esc } from './assets/js/escape.js';
 
 await AuthManager.requireAuth();
 
@@ -340,7 +341,7 @@ function statusBadge(s) {
         'paye':            ['badge-success', 'Payé'],
     };
     const [c, l] = m[s] || ['badge-neutral', s || '—'];
-    return `<span class="badge ${c}"><span class="badge-dot"></span>${l}</span>`;
+    return `<span class="badge ${c}"><span class="badge-dot"></span>${esc(l)}</span>`;
 }
 
 // ── Chargement ─────────────────────────────────────
@@ -414,8 +415,8 @@ async function loadAll() {
                 const raw = d.date_creation || d.created_at;
                 const date = raw ? new Date(raw).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
                 return `<tr>
-                    <td><span class="td-code">${d.numero_devis || 'N/A'}</span></td>
-                    <td style="font-weight:500">${(d.prenom || '')} ${(d.nom || '')}</td>
+                    <td><span class="td-code">${esc(d.numero_devis || 'N/A')}</span></td>
+                    <td style="font-weight:500">${esc(d.prenom)} ${esc(d.nom)}</td>
                     <td style="font-weight:600">${parseFloat(d.prix || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</td>
                     <td>${statusBadge(d.statut)}</td>
                     <td style="color:#94a3b8;font-size:12.5px">${date}</td>

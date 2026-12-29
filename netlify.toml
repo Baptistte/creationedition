@@ -1,26 +1,27 @@
 [build]
-  # Dossier de publication (racine du site)
-  publish = "."
-  command = "npm install && npm run build"
+  publish = "dist"
+  command = "npm run build"
 
-# Page 404 personnalisée
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
-  
 [build.environment]
-  # Variables d'environnement pour Netlify
-  NODE_VERSION = "20.12.2"
-  # Ignorer les fichiers de documentation dans le scan de secrets
-  SECRETS_SCAN_OMIT_PATHS = "*.md,guideMD/**"
+  NODE_VERSION = "22"
 
-# Configuration des fonctions serverless
+# Les articles ont une adresse canonique en .html : Netlify ne doit pas réécrire ces liens.
+[build.processing.html]
+  pretty_urls = false
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Configuration des headers pour la sécurité et les performances
+# --- En-têtes ---
+# Plusieurs règles peuvent s'appliquer à un même chemin et leurs valeurs se cumuler. Chaque en-tête
+# n'est donc défini que par une seule règle par chemin :
+# - la CSP est unique et commune au site et à l'admin (deux CSP se restreindraient l'une l'autre) ;
+# - « /* » ne fixe pas Cache-Control : par défaut, Netlify fait revalider le HTML à chaque visite.
+# Ces règles ne concernent pas les fonctions, qui renvoient leurs propres en-têtes.
+#
+# CSP : elfsight = avis Google de l'accueil ; aucune page n'intègre d'iframe ;
+# jsdelivr (Chart.js seulement) et Google Fonts = admin.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -29,76 +30,40 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.elfsight.com https://*.elfsightcdn.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.elfsight.com https://*.elfsightcdn.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://v.calameo.com https://www.calameo.com; connect-src 'self' https://api.emailjs.com https://*.elfsight.com https://*.elfsightcdn.com; object-src 'none';"
-    Cache-Control = "public, max-age=3600, must-revalidate"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.elfsight.com https://*.elfsightcdn.com https://cdn.jsdelivr.net/npm/chart.js@4.4.3/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.elfsight.com https://*.elfsightcdn.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'none'; connect-src 'self' https://*.elfsight.com https://*.elfsightcdn.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
-# Headers pour les assets statiques (cache long)
 [[headers]]
-  for = "/assets/*"
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# Appelés avec ?v=<empreinte> par le générateur
+[[headers]]
+  for = "/site.css"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Headers pour les images (cache moyen)
 [[headers]]
-  for = "*.jpg"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "*.png"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "*.webp"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "*.woff2"
+  for = "/site.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Redirections pour URLs propres
-[[redirects]]
-  from = "/mentions-legales"
-  to = "/mentions-legales/"
-  status = 301
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
-[[redirects]]
-  from = "/politique-de-confidentialite"
-  to = "/politique-de-confidentialite/"
-  status = 301
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
 
-[[redirects]]
-  from = "/cgv"
-  to = "/cgv/"
-  status = 301
-
-[[redirects]]
-  from = "/contact"
-  to = "/contact/"
-  status = 301
-
-[[redirects]]
-  from = "/blog"
-  to = "/blog/"
-  status = 301
-
-[[redirects]]
-  from = "/realisations"
-  to = "/realisations/"
-  status = 301
-
-# Consolidation des pages services dupliquées (chemins plats → chemins imbriqués canoniques)
+# --- Redirections ---
+# Anciennes adresses courtes des services vers les pages canoniques. Une règle vaut avec et sans
+# slash final. Les autres redirections sont dans public/_redirects.
 [[redirects]]
   from = "/services/broderie-personnalisee"
-  to = "/services/broderie-marquage-textile/broderie-personnalisee/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/services/broderie-personnalisee/"
   to = "/services/broderie-marquage-textile/broderie-personnalisee/"
   status = 301
   force = true
@@ -110,19 +75,7 @@
   force = true
 
 [[redirects]]
-  from = "/services/flocage-marquage-textile/"
-  to = "/services/broderie-marquage-textile/flocage-marquage-textile/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/services/vetements-travail-personnalises"
-  to = "/services/broderie-marquage-textile/vetements-travail-personnalises/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/services/vetements-travail-personnalises/"
   to = "/services/broderie-marquage-textile/vetements-travail-personnalises/"
   status = 301
   force = true
@@ -134,19 +87,7 @@
   force = true
 
 [[redirects]]
-  from = "/services/creation-logo-identite-visuelle/"
-  to = "/services/creation-graphique-digitale/creation-logo-identite-visuelle/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/services/supports-imprimes-print"
-  to = "/services/creation-graphique-digitale/supports-imprimes-print/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/services/supports-imprimes-print/"
   to = "/services/creation-graphique-digitale/supports-imprimes-print/"
   status = 301
   force = true
@@ -156,24 +97,3 @@
   to = "/services/creation-graphique-digitale/creation-site-internet-frejus/"
   status = 301
   force = true
-
-[[redirects]]
-  from = "/services/creation-site-internet-frejus/"
-  to = "/services/creation-graphique-digitale/creation-site-internet-frejus/"
-  status = 301
-  force = true
-
-# Configuration du sitemap et robots.txt
-[build.processing]
-  skip_processing = false
-
-[build.processing.css]
-  bundle = false
-  minify = true
-
-[build.processing.js]
-  bundle = false
-  minify = true
-
-[build.processing.html]
-  pretty_urls = true 

@@ -1,3 +1,8 @@
+// ATTENTION : ce fichier ne décrit pas la base réelle. La structure en service vient des scripts de
+// db/sql/, exécutés à la main dans Neon, et elle diffère : colonnes supplémentaires (statut, tags,
+// service, commentaire...), tables messages, rendez_vous et activites absentes ici, tables projets et
+// factures supprimées par CRM-V2-SCHEMA.sql. Seule la table admins est utilisée depuis ce fichier
+// (auth-login, init-db). Ne lancez pas db:generate ni db:migrate sans avoir comparé avec Neon.
 import { pgTable, serial, text, timestamp, decimal, integer, boolean } from 'drizzle-orm/pg-core';
 
 // Table des administrateurs

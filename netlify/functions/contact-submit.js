@@ -1,70 +1,29 @@
-// Fonction pour recevoir les messages du formulaire de contact
-// Crée automatiquement un client et enregistre le message
+// Reçoit le formulaire de contact : crée ou met à jour le client et enregistre le message.
+// Appelée en même temps que send-email par le formulaire ; chacune a son propre compteur.
+import { getSql } from '../lib/db.js';
+import { clean, corsHeaders, isEmail, logError, parseBody, rateLimiter, reply } from '../lib/http.js';
 
-import { neon } from '@neondatabase/serverless';
-
-const headers = {
-  'Content-Type': 'application/json',
-  'Access-Control-Allow-Origin': 'https://creationeditionbroderie.com',
-  'Access-Control-Allow-Headers': 'Content-Type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+const headers = corsHeaders('POST, OPTIONS');
+const isRateLimited = rateLimiter(3, 10 * 60 * 1000);
 
 export const handler = async (event) => {
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
-  }
-
-  if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      headers,
-      body: JSON.stringify({ error: 'Méthode non autorisée' }),
-    };
-  }
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 200, headers, body: '' };
+  if (event.httpMethod !== 'POST') return reply(headers, 405, { error: 'Méthode non autorisée' });
+  if (isRateLimited(event)) return reply(headers, 429, { error: 'Trop de messages envoyés. Réessayez dans 10 minutes.' });
 
   try {
-    const data = JSON.parse(event.body);
-    const { prenom, nom, email, telephone, service, message } = data;
+    const data = parseBody(event);
+    const p = clean(data.prenom, 100);
+    const n = clean(data.nom, 100);
+    const e = clean(data.email, 200).toLowerCase();
+    const t = clean(data.telephone, 20);
+    const s = clean(data.service, 100);
+    const m = clean(data.message, 2000);
 
-    // Validation et sanitisation
-    const strip = (v) => (typeof v === 'string' ? v.trim().slice(0, 500) : '');
-    const clean = {
-      prenom: strip(prenom),
-      nom: strip(nom),
-      email: strip(email).toLowerCase(),
-      telephone: strip(telephone).slice(0, 20),
-      service: strip(service).slice(0, 100),
-      message: strip(message).slice(0, 2000),
-    };
+    if (!p || !n || !e || !m) return reply(headers, 400, { error: 'Champs requis manquants' });
+    if (!isEmail(e)) return reply(headers, 400, { error: 'Email invalide' });
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!clean.prenom || !clean.nom || !clean.email || !clean.message) {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: 'Champs requis manquants' }),
-      };
-    }
-    if (!emailRegex.test(clean.email)) {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: 'Email invalide' }),
-      };
-    }
-
-    const { prenom: p, nom: n, email: e, telephone: t, service: s, message: m } = clean;
-
-    const databaseUrl = process.env.DATABASE_URL || 
-                       process.env.NEON_DATABASE_URL || 
-                       process.env.NETLIFY_DATABASE_URL;
-    
-    if (!databaseUrl) {
-      throw new Error('DATABASE_URL non configurée');
-    }
-
-    const sql = neon(databaseUrl);
+    const sql = getSql();
 
     // 1. Vérifier si le client existe déjà
     const existingClients = await sql`
@@ -72,7 +31,6 @@ export const handler = async (event) => {
     `;
 
     let clientId;
-    let isNewClient = false;
 
     if (existingClients.length > 0) {
       const client = existingClients[0];
@@ -87,13 +45,11 @@ export const handler = async (event) => {
           nombre_messages = ${nombreMessages},
           statut = ${statut},
           derniere_activite = NOW(),
-          telephone = COALESCE(${t || null}, telephone),
+          telephone = COALESCE(telephone, ${t || null}),
           updated_at = NOW()
         WHERE id = ${clientId}
       `;
     } else {
-      isNewClient = true;
-
       const result = await sql`
         INSERT INTO clients (
           nom, prenom, email, telephone,
@@ -129,25 +85,10 @@ export const handler = async (event) => {
       )
     `;
 
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        success: true,
-        message: 'Message envoyé avec succès',
-        isNewClient,
-      }),
-    };
-  } catch (error) {
-    console.error('Erreur contact-submit:', error);
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({
-        error: 'Erreur lors de l\'envoi du message',
-        details: error.message,
-      }),
-    };
+    return reply(headers, 200, { success: true, message: 'Message envoyé avec succès' });
+  } catch (err) {
+    if (err instanceof SyntaxError) return reply(headers, 400, { error: 'Requête invalide' });
+    logError('contact-submit', err);
+    return reply(headers, 500, { error: "Erreur lors de l'envoi du message" });
   }
 };
-
