@@ -21,7 +21,7 @@ Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
 Direction « Deux portes », choisie par Baptiste.
-- Accueil : ouverture classique, titre, une phrase et un seul bouton à gauche, veste de la capitainerie de Port-Fréjus à droite. Juste dessous, les deux portes : Graphisme et Broderie.
+- Accueil : ouverture classique, titre, une phrase et un seul bouton à gauche, veste de la capitainerie de Port-Fréjus à droite. Elle occupe tout le premier écran ; les deux portes (Graphisme et Broderie) n’apparaissent qu’en descendant.
 - Fond blanc, blocs beige clair `#f3f0ee`, magenta du logo `#d9006c` pour l'action, les étapes et le bloc devis. Pas de fond sombre.
 - Titres h1 et h2 en Anybody (noir, graisse 900), tout le reste en Familjen Grotesk. Angles de 6 px.
 - `.damier` : une photo et un texte collés ; le côté de la photo change d'un bloc au suivant. Écarts courts (12 px entre blocs liés, 48 à 72 px entre sections).
