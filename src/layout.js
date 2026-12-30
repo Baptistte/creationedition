@@ -90,8 +90,8 @@ ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDI
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="${esc(site.name)}, accueil">${BRAND}</a>
-<button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Principal"><ul>${menu}</ul><a class="btn" href="/contact/"${here('/contact/')}>Devis gratuit</a></nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+<nav id="menu" aria-label="Principal"><ul>${menu}</ul><a class="btn" href="/contact/"${here('/contact/')}>Devis gratuit</a><a class="btn menu-tel" href="tel:${site.phoneIntl}">Appeler</a><p class="menu-infos">Atelier à ${site.city}, sur rendez-vous.<br>Du lundi au vendredi, 9 h à 17 h.</p></nav>
 </div></header>
 <main id="contenu">
 ${crumbHtml}

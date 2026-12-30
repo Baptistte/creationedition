@@ -1,9 +1,18 @@
 // Menu, filtres et chargement différé du widget d'avis. Tout le contenu reste lisible sans JavaScript.
 const menu = document.getElementById('menu'), burger = document.querySelector('.burger');
-burger?.addEventListener('click', () => { const ouvert = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', ouvert); burger.textContent = ouvert ? 'Fermer' : 'Menu'; });
+const basculer = (ouvert) => {
+  menu.classList.toggle('open', ouvert); burger.setAttribute('aria-expanded', ouvert);
+  burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  document.querySelectorAll('main, .foot, .callbar').forEach((el) => { el.inert = ouvert; });
+  // sur une page de service, la rubrique s'ouvre d'elle-même
+  if (ouvert) { const d = menu.querySelector('details'); d.open = !!d.querySelector('[aria-current]'); menu.scrollTop = 0; }
+};
+burger?.addEventListener('click', () => basculer(!menu.classList.contains('open')));
+menu?.addEventListener('click', (e) => { if (e.target.closest('a') && menu.classList.contains('open')) basculer(false); });
+matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches && menu.classList.contains('open')) basculer(false); });
 const subs = [...document.querySelectorAll('.has-sub details')];
 subs.forEach((d) => d.addEventListener('toggle', () => d.open && subs.forEach((o) => { if (o !== d) o.open = false; })));
-document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub')) subs.forEach((d) => { d.open = false; }); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub, .burger')) subs.forEach((d) => { d.open = false; }); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { subs.forEach((d) => { d.open = false; }); if (menu?.classList.contains('open')) { burger.click(); burger.focus(); } } });
 
 // <div class="filters" data-target="id"><button data-filter="broderie">
