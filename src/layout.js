@@ -104,7 +104,7 @@ ${SERVICES.map(([n, u, subs]) => `<div><p class="foot-title"><a href="${u}">${es
 <div><p class="foot-title">L’atelier</p><ul>${LINKS.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}<li><a href="${site.sameAs[2]}" rel="noopener">Instagram</a></li><li><a href="${site.sameAs[1]}" rel="noopener">Facebook</a></li><li><a href="${site.sameAs[3]}" rel="noopener">LinkedIn</a></li><li><a href="${site.sameAs[0]}" rel="noopener">Avis Google</a></li></ul></div>
 <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)} <a href="/mentions-legales/">Mentions légales</a> <a href="/politique-de-confidentialite/">Confidentialité</a> <a href="/cgv/">CGV</a></p>
 </div></footer>
-<div class="callbar"><a href="tel:${site.phoneIntl}">${en ? 'Call' : 'Appeler'}</a><a href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a></div>
+<div class="callbar"><a href="tel:${site.phoneIntl}">${en ? 'Call' : 'Appeler'}</a>${p.path === '/contact/' ? `<a href="mailto:${site.email}">Écrire un email</a>` : `<a href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a>`}</div>
 <script src="${assets.js}" defer></script>${p.path === '/' ? `\n<script src="${assets.formes}" defer></script>` : ''}
 </body>
 </html>

@@ -28,6 +28,7 @@ Direction « accueil », validée par Baptiste le 30/12/2026 : son site d'origin
 - Défilement (`public/site.js`) : `.vue` fait glisser la photo de 36 px dans son cadre, `.arrive` fait monter les blocs. Rien ne bouge si le visiteur a réduit les animations.
 - Guide Port Fréjus et Info Services : lecteurs Calaméo intégrés (`frame-src` dans `netlify.toml`).
 - Bas de page : `.fin`, bloc devis magenta et bloc atelier, sur toutes les pages sauf contact.
+- Téléphone : menu plein écran, filtres sur une ligne à faire glisser, articles en liste compacte par lots de 12, barre du bas masquée quand un bouton de devis est déjà visible, zones à toucher d’environ 40 px.
 - Interdits : fond sombre, dégradés, halos, icônes décoratives, police condensée, grille bento.
 
 ## Style des textes

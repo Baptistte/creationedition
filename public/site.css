@@ -128,5 +128,25 @@ caption { text-align: left; color: var(--muted); padding-bottom: 12px; } th, td 
 @media (max-width: 1000px) and (orientation: portrait), (max-width: 800px) {
   .txt { min-height: max(400px, 46vh); min-height: max(400px, 46svh); } .trio { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr clamp(130px, 26vw, 250px); gap: 10px; height: clamp(400px, 58vh, 720px); height: clamp(400px, 58svh, 720px); } .trio img:nth-child(2) { grid-column: 1 / -1; grid-row: 1; } .trio img:nth-child(odd) { min-height: 100%; }
 }
+.suite { display: none; }
+/* Menu plein écran sous 960 px */
+@media (max-width: 960px) {
+  .burger { min-width: 88px; min-height: 44px; } #menu { height: calc(100vh - 76px); height: calc(100dvh - 76px); max-height: none; padding-top: 4px; border: 0; } html:has(#menu.open) { overflow: hidden; }
+  #menu a:not(.btn), #menu summary { padding: 14px 0; } #menu > ul > li > a, #menu summary { font-size: 1.1875rem; font-weight: 600; } #menu summary::after { float: right; margin: 8px 6px 0 0; } #menu [open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .mega { background: none; border-radius: 0; gap: 4px 24px; } #menu .mega li a { padding: 10px 0; } #menu .btn { display: flex; justify-content: center; min-height: 52px; font-size: 1.0625rem; background: var(--magenta); border-color: var(--magenta); color: #fff; }
+}
+/* Téléphone */
+@media (max-width: 800px) {
+  .crumbs { padding-block: 0 6px; } .crumbs ol { flex-wrap: nowrap; align-items: center; } .crumbs li { white-space: nowrap; flex: none; } .crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .crumbs a { display: inline-block; padding: 10px 0; }
+  .filters, .bloc .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .filters::-webkit-scrollbar { display: none; } .filters button { flex: none; min-height: 44px; } .bloc .filters { width: auto; padding-inline: 20px; } .page-head .wrap > .filters { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+  .articles, .bloc .articles { gap: 0; } .articles li { border-bottom: 1px solid var(--line); } .articles li:first-child { border-top: 1px solid var(--line); } .articles a { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; padding: 14px 0; } .articles a:not(:has(img)) { grid-template-columns: 1fr; } .articles img { aspect-ratio: 1; margin: 0; } .articles strong { font-size: 1.0625rem; margin: 2px 0 0; } .articles .desc { display: none; } .plus { width: 100%; justify-content: center; margin-top: 20px; } .plus[hidden] { display: none; }
+  .byline span { display: inline-block; margin: 0 10px 0 0; } .liens a { display: block; width: fit-content; margin: 0; padding: 7px 0; } .ln { padding-block: 8px; } .tt { gap: 0 24px; margin-bottom: 14px; } .ch { margin-block: -4px 16px; } .toc a { padding: 9px 0; }
+  .compare:not(.compare--2) tbody th, .compare:not(.compare--2) thead th:first-child { position: sticky; left: 0; background: inherit; min-width: 104px; padding-right: 12px; } .compare, .compare :is(table, thead, tbody, tr) { background: inherit; }
+  .fin .in { padding: 28px 22px; } .rose .gros a { font-size: 1.0625rem; padding: 7px 0; } .fin .btn, .form .btn, .col .btn { width: 100%; justify-content: center; } .form .check { padding: 6px 0; } .form .check a { padding: 6px 0; }
+  main a { overflow-wrap: anywhere; }
+  .form { gap: 16px 12px; } .form > div:nth-child(-n+2) { grid-column: auto; }
+  .foot .wrap { gap: 28px 24px; } .foot li a, .foot address a { display: inline-block; padding: 7px 0; } .foot li { padding: 2px 0; } .foot .wrap > div:nth-child(4) { grid-column: 1 / -1; } .foot .wrap > div:nth-child(4) ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .legal a { padding: 8px 0; } .facts dd a { display: inline-block; padding: 6px 0; }
+  .callbar { transition: translate 260ms cubic-bezier(.22, 1, .36, 1), visibility 260ms; } .callbar.cache { translate: 0 100%; visibility: hidden; } .callbar a { font-weight: 600; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
 @media print { .top, .callbar, .fin, .toc { display: none; } }
