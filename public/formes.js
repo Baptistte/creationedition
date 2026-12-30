@@ -58,41 +58,43 @@ gl_FragColor=vec4(clamp(q,0.,1.)*al,al);}`;
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   // k : profondeur (vitesse au défilement) ; r : pose de repos ; z : zone où l'on peut l'attraper (part du rayon)
   const F = [
-    { t: 'crayon', k: 0.1, r: [-.35, .3, .62], z: .62 }, { t: 'curseur', k: 0.3, r: [.28, -.5, -.12], z: .8 }, { t: 'bobine', k: 0.16, r: [.5, .2, .34], z: .85 },
-    { t: 'tambour', k: 0.24, r: [.3, .42, -.2], z: .9 }, { t: 'bouton', k: 0.38, r: [-.45, -.5, .3], z: .9 },
+    { t: 'crayon', k: .42, r: [-.35, .3, .62], z: .62 }, { t: 'curseur', k: .56, r: [.28, -.5, -.12], z: .8 }, { t: 'bobine', k: .48, r: [.5, .2, .34], z: .85 },
+    { t: 'tambour', k: .62, r: [.3, .42, -.2], z: .9 }, { t: 'bouton', k: .68, r: [-.45, -.5, .3], z: .9 },
   ].map((f) => ({ ...f, x: 0, y: 0, vx: 0, vy: 0, a: f.r.slice(), va: [0, 0, 0] }));
 
-  let W = 0, H = 0, dpr = 1, premier = true, qual = 1, lent = 0;
+  let W = 0, H = 0, haut = 0, fin = 0, dpr = 1, premier = true, qual = 1, lent = 0;
   function placer() {
     const o = hero.getBoundingClientRect(), q = (s) => { const r = hero.querySelector(s).getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, b: r.bottom - o.top }; };
-    W = o.width; H = o.height; dpr = Math.min(devicePixelRatio || 1, 2) * qual; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height);
+    W = o.width; H = cv.clientHeight; haut = o.top + scrollY; dpr = Math.min(devicePixelRatio || 1, 2) * qual; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height);
     const h1 = q('h1'), p = q('.txt > p'), bt = q('.txt .btn'), t = q('.trio'), c = hero.querySelectorAll('.trio img')[0].getBoundingClientRect(), ct = c.top - o.top;
     let P;
     if (W < 1000) { const e = bt.l, y = (bt.t + t.t) / 2, R = Math.min(e * .5, 92); P = [[e * .36, y - R * .1, R * 1.05], [e * .84, t.t - R * .3, R * .42], [W - e * .4, y - 2, R * .86], [W - R * .34, Math.max(R * .56, h1.t - R * .62), R * .5], [W - e * .9, t.t - R * .22, R * .36]]; }
     else { const g = Math.max(0, (W - 1360) / 2), v = p.l - g, y = p.t - 6, m = ct - y, R = Math.min(m * .42, v * .36, 150);
       P = [[g + v * .33, ct - R * .78, R * 1.12], [g + v * .82, y + R * .62, R * .46], [W - g - v * .36, y + m * .42, R], [W - g - v * .86, t.t - R * .26, R * .6], [W - g - v * .02, ct - R * .2, R * .42]]; }
-    F.forEach((f, i) => { [f.hx, f.hy, f.R] = P[i]; if (premier) { f.x = f.hx; f.y = f.hy + (calme ? 0 : 70 + i * 26); } });
+    F.forEach((f, i) => { [f.hx, f.hy, f.R] = P[i]; f.p = calme ? 0 : f.k * (W < 1000 ? .8 : 1); if (premier) { f.x = f.hx; f.y = f.hy + (calme ? 0 : 70 + i * 26); } });
+    fin = Math.max(...F.map((f) => (haut + f.hy + f.R) / (1 - f.p))) + 300; // au-delà, plus aucun objet à l'écran
     premier = false;
   }
   let def = scrollY, dec = 0; // défilement lissé, puis son écart à chaque image
-  const m = { x: -9999, y: -9999, vx: 0, vy: 0, px: 0, py: 0 }; let pris = null;
+  const m = { x: -9999, y: -9999, vx: 0, vy: 0, px: 0, py: 0, cx: 0, cy: 0 }; let pris = null;
   const loc = (e) => { const o = hero.getBoundingClientRect(); return [e.clientX - o.left, e.clientY - o.top]; };
-  const sous = (x, y) => F.find((f) => Math.hypot(f.x - x, f.y + def * f.k - y) < f.R * f.z);
-  const libre = (e) => !(e.target.closest && e.target.closest('a,button,.trio,.top')) && hero.contains(e.target);
-  addEventListener('pointermove', (e) => { const [x, y] = loc(e); if (m.x > -999) { m.vx = x - m.x; m.vy = y - m.y; } m.x = x; m.y = y; m.px = e.clientX / innerWidth - .5; m.py = e.clientY / innerHeight - .5; if (e.pointerType === 'mouse') hero.style.cursor = pris ? 'grabbing' : libre(e) && sous(x, y) ? 'grab' : ''; }, { passive: true });
-  addEventListener('pointerdown', (e) => { const [x, y] = loc(e), f = libre(e) && sous(x, y); if (!f) return; if (e.pointerType === 'mouse') { pris = f; hero.style.userSelect = 'none'; e.preventDefault(); } else { f.vy -= 9; f.va[0] += .12; f.va[1] += .16; } });
-  const lacher = () => { pris = null; hero.style.userSelect = ''; hero.style.cursor = ''; }; addEventListener('pointerup', lacher); addEventListener('pointercancel', lacher);
+  const sous = (x, y) => F.find((f) => Math.hypot(f.x - x, f.y + def * f.p - y) < f.R * f.z);
+  const libre = (e) => e.target.matches?.('main, section, .txt, .txt :not(.btn), .tt, .deux');
+  addEventListener('pointermove', (e) => { const [x, y] = loc(e); if (m.x > -999) { m.vx = x - m.x; m.vy = y - m.y; } m.x = x; m.y = y; m.cx = e.clientX / innerWidth - .5; m.cy = e.clientY / innerHeight - .5; if (e.pointerType === 'mouse') document.body.style.cursor = pris ? 'grabbing' : libre(e) && sous(x, y) ? 'grab' : ''; }, { passive: true });
+  addEventListener('pointerdown', (e) => { const [x, y] = loc(e), f = libre(e) && sous(x, y); if (!f) return; if (e.pointerType === 'mouse') { pris = f; document.body.style.userSelect = 'none'; e.preventDefault(); } else { f.vy -= 9; f.va[0] += .12; f.va[1] += .16; } });
+  const lacher = () => { pris = null; document.body.style.userSelect = ''; document.body.style.cursor = ''; }; addEventListener('pointerup', lacher); addEventListener('pointercancel', lacher);
   document.addEventListener('pointerleave', () => { m.x = m.y = -9999; });
 
+  const borne = (v) => Math.max(-20, Math.min(20, v));
   function bouger(t) {
-    dec = (scrollY - def) * .16; def += dec; const elan = Math.max(-14, Math.min(14, dec));
+    dec = (scrollY - def) * .16; def += dec; m.px += (m.cx - m.px) * .035; m.py += (m.cy - m.py) * .035; const elan = Math.max(-14, Math.min(14, dec));
     F.forEach((f, i) => {
-      const flot = Math.min(10, f.R * .1), tx = f.hx + Math.cos(t * .5 + i * 2) * flot * .6 - m.px * f.R * .28, ty = f.hy + Math.sin(t * .7 + i * 1.7) * flot - m.py * f.R * .2;
-      if (f === pris) { f.vx = (m.x - f.x) * .35; f.vy = (m.y - def * f.k - f.y) * .35; }
+      const flot = Math.min(10, f.R * .1), ecart = Math.min(1, def / (innerHeight * .9)), bord = f.hx < W / 2 ? f.R * .3 : W - f.R * .3, tx = f.hx + (bord - f.hx) * ecart + Math.cos(t * .5 + i * 2) * flot * .6 - m.px * f.R * .2, ty = f.hy + Math.sin(t * .7 + i * 1.7) * flot - m.py * f.R * .14;
+      if (f === pris) { f.vx = (m.x - f.x) * .2; f.vy = (m.y - def * f.p - f.y) * .2; }
       else {
         f.vx = (f.vx + (tx - f.x) * .012) * .93; f.vy = (f.vy + (ty - f.y) * .012) * .93;
-        const dx = f.x - m.x, dy = f.y + def * f.k - m.y, d = Math.hypot(dx, dy) || 1, z = f.R * 1.25;
-        if (d < z && !pris) { const k = (1 - d / z) * .55; f.vx += dx / d * k + m.vx * .035; f.vy += dy / d * k + m.vy * .035; f.va[1] += m.vx * .0011; f.va[0] += m.vy * .0011; }
+        const dx = f.x - m.x, dy = f.y + def * f.p - m.y, d = Math.hypot(dx, dy) || 1, z = f.R * 1.25;
+        if (d < z && !pris) { const k = (1 - d / z) * .16; f.vx += dx / d * k + borne(m.vx) * .008; f.vy += dy / d * k + borne(m.vy) * .008; f.va[1] += borne(m.vx) * .0003; f.va[0] += borne(m.vy) * .0003; }
       }
       // le défilement les bouscule un peu
       f.vy -= elan * f.k * .12; f.va[0] += elan * .0003; f.va[2] += elan * (i % 2 ? .00022 : -.00022);
@@ -101,28 +103,29 @@ gl_FragColor=vec4(clamp(q,0.,1.)*al,al);}`;
       f.va[0] += (f.r[0] - f.a[0]) * .0022; f.va[1] += (f.r[1] + Math.sin(t * .45 + i * 2.1) * .28 - f.a[1]) * .0022; f.va[2] += (f.r[2] + Math.sin(t * .6 + i) * .12 - f.a[2]) * .0022 + f.vx * .0006;
     });
     for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) { const a = F[i], b = F[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, z = (a.R * a.z + b.R * b.z) - d; if (z > 0) { const k = z * .06; if (a !== pris) { a.vx -= dx / d * k; a.vy -= dy / d * k; } if (b !== pris) { b.vx += dx / d * k; b.vy += dy / d * k; } } }
-    F.forEach((f) => { f.x += f.vx; f.y += f.vy; }); m.vx *= .8; m.vy *= .8;
+    F.forEach((f) => { if (f !== pris) { f.vx = Math.max(-9, Math.min(9, f.vx)); f.vy = Math.max(-9, Math.min(9, f.vy)); } f.x += f.vx; f.y += f.vy; }); m.vx *= .8; m.vy *= .8;
   }
   function dessiner() {
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     for (const f of F) {
       const o = prog[f.t]; gl.useProgram(o.p); gl.uniform2f(o.s, W, H); gl.uniform1f(o.g, Math.max(1, dpr * .9)); gl.uniform1f(o.px, 1 / (f.R * dpr));
-      const [x, y, z] = [f.a[0] + m.py * .5, f.a[1] + m.px * .8, f.a[2]], a = Math.cos(x), b = Math.sin(x), c = Math.cos(y), d = Math.sin(y), e = Math.cos(z), g = Math.sin(z);
+      const [x, y, z] = [f.a[0] + m.py * .3, f.a[1] + m.px * .45, f.a[2]], a = Math.cos(x), b = Math.sin(x), c = Math.cos(y), d = Math.sin(y), e = Math.cos(z), g = Math.sin(z);
       gl.uniformMatrix3fv(o.m, false, [c * e, a * g + b * d * e, b * g - a * d * e, -c * g, a * e - b * d * g, b * e + a * d * g, d, -b * c, a * c]);
-      gl.uniform4f(o.q, f.x, f.y + def * f.k, 0, f.R); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.uniform4f(o.q, f.x, f.y + def * f.p + haut - scrollY, 0, f.R); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
   }
-  let vu = true, id = 0, avant = 0;
-  const boucle = (t) => { id = 0; if (!vu || document.hidden) return; if (t - avant > 12) {
+  let id = 0, avant = 0;
+  const boucle = (t) => { id = 0; if (document.hidden) return; if (t - avant > 12) {
     // appareil lent : on baisse la finesse du dessin
     if (t - avant < 200) lent = t - avant > 30 ? lent + 1 : Math.max(0, lent - .5);
     if (lent > 20 && qual > .4) { qual *= .7; lent = 0; placer(); }
-    avant = t; bouger(t / 1000); dessiner(); } id = requestAnimationFrame(boucle); };
+    avant = t; bouger(t / 1000); dessiner(); } if (scrollY < fin || def < fin - 100) id = requestAnimationFrame(boucle); };
   const lancer = () => { if (!W) return; if (calme) { F.forEach((f) => { f.x = f.hx; f.y = f.hy; }); dessiner(); } else if (!id) id = requestAnimationFrame(boucle); };
   const pret = () => { placer(); lancer(); cv.style.opacity = 1; };
   document.fonts.ready.then(pret);
   let att; new ResizeObserver(() => { clearTimeout(att); att = setTimeout(pret, 120); }).observe(hero);
-  new IntersectionObserver(([e]) => { vu = e.isIntersecting; if (vu) lancer(); }).observe(hero);
+  addEventListener('scroll', () => { if (calme || scrollY < fin) lancer(); }, { passive: true });
+  addEventListener('resize', () => { if (cv.clientHeight !== H) { clearTimeout(att); att = setTimeout(pret, 120); } });
   document.addEventListener('visibilitychange', lancer);
 };
 // Après le chargement, pour ne pas retarder l'affichage de la page

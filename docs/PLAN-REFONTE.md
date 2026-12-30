@@ -21,7 +21,8 @@ Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
 Direction « accueil », validée par Baptiste le 30/12/2026 : son site d'origine, remis au propre.
-- Fond blanc, blocs rose pâle `#fdf2f7`, magenta du logo `#d9006c`. Titres h1 et h2 en Poppins 700, reste en Inter. Angles de 14 px (blocs) et 8 px (boutons).
+- Fond rose très pâle `#fcf0f2` avec un grain (`public/img/grain.png`), jamais blanc ni gris (demande de Baptiste), blocs roses `#f8dfe8`, magenta du logo `#d9006c`. Titres h1 et h2 en Poppins 700, reste en Inter. Angles de 14 px (blocs) et 8 px (boutons).
+- Petits liens en `#c4005f`, plus lisibles sur le rose que le magenta du logo.
 - Accueil : titre centré, un seul bouton, trois photos en bas du premier écran avec la veste de la capitainerie au milieu.
 - `public/formes.js` (accueil seulement) : crayon, curseur, bobine, tambour et bouton en 3D à grain d'impression, que l'on attrape à la souris. WebGL sans dépendance, chargé après la page, absent si l'appareil n'a pas de carte graphique.
 - Défilement (`public/site.js`) : `.vue` fait glisser la photo de 36 px dans son cadre, `.arrive` fait monter les blocs. Rien ne bouge si le visiteur a réduit les animations.

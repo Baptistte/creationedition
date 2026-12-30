@@ -77,7 +77,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta name="twitter:card" content="summary_large_image">
 ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDIRZfQXVvPqWHv_9J63bXhCrELwdkk7k">' : ''}
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fcf0f2">
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
