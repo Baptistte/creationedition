@@ -88,7 +88,7 @@ mkdirSync(DIST, { recursive: true });
 cpSync(join(ROOT, 'public'), DIST, { recursive: true });
 cpSync(join(ROOT, 'admin'), join(DIST, 'admin'), { recursive: true });
 const hash = (f) => createHash('md5').update(read(join(ROOT, 'public', f))).digest('hex').slice(0, 8);
-const assets = { css: `/site.css?v=${hash('site.css')}`, js: `/site.js?v=${hash('site.js')}` };
+const assets = { css: `/site.css?v=${hash('site.css')}`, js: `/site.js?v=${hash('site.js')}`, formes: `/formes.js?v=${hash('formes.js')}` };
 
 const pages = walk(join(SRC, 'pages')).filter((f) => f.endsWith('.html')).map((f) => {
   const p = load(f);

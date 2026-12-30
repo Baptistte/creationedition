@@ -20,13 +20,14 @@
 Toutes les URL existantes sont conservées.
 
 ## Direction visuelle
-Direction « Deux portes », choisie par Baptiste.
-- Accueil : ouverture classique, titre, une phrase et un seul bouton à gauche, veste de la capitainerie de Port-Fréjus à droite. Elle occupe tout le premier écran ; les deux portes (Graphisme et Broderie) n’apparaissent qu’en descendant.
-- Fond blanc, blocs beige clair `#f3f0ee`, magenta du logo `#d9006c` pour l'action, les étapes et le bloc devis. Pas de fond sombre.
-- Titres h1 et h2 en Anybody (noir, graisse 900), tout le reste en Familjen Grotesk. Angles de 6 px.
-- `.damier` : une photo et un texte collés ; le côté de la photo change d'un bloc au suivant. Écarts courts (12 px entre blocs liés, 48 à 72 px entre sections).
-- Le bloc devis se place en bas de page. En ouverture : un petit bouton seulement. Le bouton du menu reste en contour.
-- Interdits : dégradés, halos, icônes décoratives.
+Direction « accueil », validée par Baptiste le 30/12/2026 : son site d'origine, remis au propre.
+- Fond blanc, blocs rose pâle `#fdf2f7`, magenta du logo `#d9006c`. Titres h1 et h2 en Poppins 700, reste en Inter. Angles de 14 px (blocs) et 8 px (boutons).
+- Accueil : titre centré, un seul bouton, trois photos en bas du premier écran avec la veste de la capitainerie au milieu.
+- `public/formes.js` (accueil seulement) : crayon, curseur, bobine, tambour et bouton en 3D à grain d'impression, que l'on attrape à la souris. WebGL sans dépendance, chargé après la page, absent si l'appareil n'a pas de carte graphique.
+- Défilement (`public/site.js`) : `.vue` fait glisser la photo de 36 px dans son cadre, `.arrive` fait monter les blocs. Rien ne bouge si le visiteur a réduit les animations.
+- Guide Port Fréjus et Info Services : lecteurs Calaméo intégrés (`frame-src` dans `netlify.toml`).
+- Bas de page : `.fin`, bloc devis magenta et bloc atelier, sur toutes les pages sauf contact.
+- Interdits : fond sombre, dégradés, halos, icônes décoratives, police condensée, grille bento.
 
 ## Style des textes
 - Un titre dit ce que contient la section, en capitales normales (pas de Majuscule À Chaque Mot).

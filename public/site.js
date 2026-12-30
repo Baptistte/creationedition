@@ -18,3 +18,32 @@ if (reviews) new IntersectionObserver((en, o) => {
   if (!en[0].isIntersecting) return; o.disconnect();
   const s = document.createElement('script'); s.src = 'https://static.elfsight.com/platform/platform.js'; s.async = true; document.body.append(s);
 }, { rootMargin: '600px' }).observe(reviews);
+
+// Défilement : les photos glissent dans leur cadre, l'ouverture se décale, les blocs montent en arrivant.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cadres = [...document.querySelectorAll('.vue > img, .page-head .photo:not([data-kind="web"], [data-kind="logo"]) > img')].map((img) => ({ img, cadre: img.parentElement, vu: false }));
+  const ouverture = document.querySelector('.ouverture'), txt = ouverture?.querySelector('.txt'), trio = ouverture ? [...ouverture.querySelectorAll('.trio img')] : [];
+  let prevu = 0;
+  const glisser = () => {
+    prevu = 0;
+    const h = innerHeight, y = scrollY;
+    cadres.filter((c) => c.vu).map((c) => { const r = c.cadre.getBoundingClientRect(); return [c.img, (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2)]; })
+      .forEach(([img, p]) => { img.style.translate = `0 ${(-Math.max(-1, Math.min(1, p)) * 36).toFixed(1)}px`; });
+    if (ouverture && y < ouverture.offsetHeight + 100) {
+      txt.style.translate = `0 ${(y * .1).toFixed(1)}px`;
+      const large = innerWidth > 1000;
+      trio.forEach((img, i) => { img.style.translate = large && i !== 1 ? `0 ${(-Math.min(44, y * (i ? .1 : .06))).toFixed(1)}px` : ''; });
+    }
+  };
+  const demander = () => { prevu ||= requestAnimationFrame(glisser); };
+  const voir = new IntersectionObserver((en) => { en.forEach((e) => { cadres.find((c) => c.cadre === e.target).vu = e.isIntersecting; }); demander(); }, { rootMargin: '100px' });
+  cadres.forEach((c) => voir.observe(c.cadre));
+  addEventListener('scroll', demander, { passive: true }); addEventListener('resize', demander);
+
+  const arrivee = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('la'); arrivee.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.col, .gallery > *, .articles > li, .moit > *, .split > *, .fin > *, .lect, .steps > li').forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.style.setProperty('--rang', [...el.parentElement.children].indexOf(el) % 4);
+    el.classList.add('arrive'); arrivee.observe(el);
+  });
+}

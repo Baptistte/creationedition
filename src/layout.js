@@ -51,9 +51,9 @@ export function layout({ p, body, crumbs, toc, related, isArticle, site, assets,
   const menu = `<li class="has-sub"><details><summary>Services</summary><div class="mega">${SERVICES.map(([n, u, subs]) => `<div><a class="mega-title" href="${u}"${here(u)}>${esc(n)}</a><ul>${subs.map(([a, b]) => `<li><a href="${b}"${here(b)}>${esc(a)}</a></li>`).join('')}</ul></div>`).join('')}</div></details></li>`
     + LINKS.map(([n, u]) => `<li><a href="${u}"${here(u)}>${n}</a></li>`).join('');
   const crumbHtml = crumbs.length > 1 ? `<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>${crumbs.map(([u, n], i) => `<li>${i < crumbs.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>` : '';
-  const home = p.path === '/';
-  const ctaPhoto = p.path.includes('/creation-graphique') ? 'cartes-de-visite-clients' : p.path.includes('/yachting') ? 'casquette-sac-port-grimaud' : 'casquette-brodee-ancre';
-  const cta = p.cta === false ? '' : `<section class="cta"><div class="wrap"><div class="damier"><div><h2>${esc(p.ctaTitle || (en ? 'Tell us about your project' : 'Demander un devis'))}</h2><p>${esc(p.ctaText || (en ? 'Send us your logo, the garments you have in mind and the quantity. We reply with a free quote.' : 'Envoyez-nous votre logo ou votre idée, le support et la quantité. Le devis est gratuit.'))}</p><p class="actions"><a class="btn" href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a>${home ? '<a class="btn btn--line" href="/realisations/">Voir les réalisations</a>' : `<a class="btn btn--line" href="tel:${site.phoneIntl}">${site.phone}</a>`}</p>${home ? `<p>Ou appelez le <a class="tel" href="tel:${site.phoneIntl}">${site.phone}</a>. Le devis est gratuit.</p>` : ''}</div>${photo(ctaPhoto, { sizes: '(min-width: 800px) 50vw, 100vw' })}</div></div></section>`;
+  const maps = 'https://www.google.com/maps/search/?api=1&amp;query=25+Place+Dei+Doufin+83600+Fr%C3%A9jus';
+  const cta = p.cta === false ? '' : `<section class="fin"><div class="in rose"><h2>${esc(p.ctaTitle || (en ? 'Tell us about your project' : 'Demander un devis'))}</h2><p>${esc(p.ctaText || (en ? 'Send us your logo, the garments you have in mind and the quantity. We reply with a free quote.' : 'Envoyez-nous votre logo ou votre idée, le support et la quantité. Le devis est gratuit.'))}</p><p class="gros"><a href="tel:${site.phoneIntl}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a></p><a class="btn" href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a></div>
+<div class="in"><h2>${en ? 'Visit <em>the workshop</em>' : 'Venir à <em>l’atelier</em>'}</h2><p>${esc(site.street)}<br>${site.zip} ${site.city}</p><p>${en ? 'Monday to Friday, 9 am to 5 pm, by appointment.' : 'Du lundi au vendredi, 9 h à 17 h, sur rendez-vous.'}</p><a class="btn btn--blanc" href="${maps}" rel="noopener">${en ? 'Open in Google Maps' : 'Voir sur Google Maps'}</a></div></section>`;
   const main = isArticle ? `<article class="article"${p.lang ? ` lang="${p.lang}"` : ''}>
 <header class="article-head wrap"><p class="cat">${esc(p.category)}</p><h1>${esc(p.h1)}</h1>${p.lead ? `<p class="lead">${p.lead}</p>` : ''}
 <p class="byline">${en ? 'By' : 'Par'} <a href="/a-propos/">Émilie</a>${en ? '' : ', graphiste et brodeuse à Fréjus'}${p.published ? ` <span>${en ? '' : 'Publié le '}<time datetime="${p.published}">${frDate(p.published, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''}${p.updated && p.updated !== p.published ? ` <span>${en ? 'Updated' : 'Mis à jour le'} <time datetime="${p.updated}">${frDate(p.updated, en ? 'en-GB' : 'fr-FR')}</time></span>` : ''} <span>${p.minutes} min</span></p></header>
@@ -81,8 +81,8 @@ ${p.path === '/' ? '<meta name="google-site-verification" content="LD6l5XifAPHDI
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/anybody-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.css}">
 <script type="application/ld+json">${schema({ p, crumbs, isArticle, site })}</script>
 </head>
@@ -105,7 +105,7 @@ ${SERVICES.map(([n, u, subs]) => `<div><p class="foot-title"><a href="${u}">${es
 <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)} <a href="/mentions-legales/">Mentions légales</a> <a href="/politique-de-confidentialite/">Confidentialité</a> <a href="/cgv/">CGV</a></p>
 </div></footer>
 <div class="callbar"><a href="tel:${site.phoneIntl}">${en ? 'Call' : 'Appeler'}</a><a href="/contact/">${en ? 'Request a quote' : 'Demander un devis'}</a></div>
-<script src="${assets.js}" defer></script>
+<script src="${assets.js}" defer></script>${p.path === '/' ? `\n<script src="${assets.formes}" defer></script>` : ''}
 </body>
 </html>
 `;

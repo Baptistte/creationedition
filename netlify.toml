@@ -20,7 +20,7 @@
 # - « /* » ne fixe pas Cache-Control : par défaut, Netlify fait revalider le HTML à chaque visite.
 # Ces règles ne concernent pas les fonctions, qui renvoient leurs propres en-têtes.
 #
-# CSP : elfsight = avis Google de l'accueil ; aucune page n'intègre d'iframe ;
+# CSP : elfsight = avis Google de l'accueil ; calameo = lecteurs intégrés de l'accueil ;
 # jsdelivr (Chart.js seulement) et Google Fonts = admin.
 [[headers]]
   for = "/*"
@@ -30,7 +30,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.elfsight.com https://*.elfsightcdn.com https://cdn.jsdelivr.net/npm/chart.js@4.4.3/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.elfsight.com https://*.elfsightcdn.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'none'; connect-src 'self' https://*.elfsight.com https://*.elfsightcdn.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.elfsight.com https://*.elfsightcdn.com https://cdn.jsdelivr.net/npm/chart.js@4.4.3/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.elfsight.com https://*.elfsightcdn.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://v.calameo.com; connect-src 'self' https://*.elfsight.com https://*.elfsightcdn.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/admin/*"
@@ -46,6 +46,11 @@
 
 [[headers]]
   for = "/site.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/formes.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
